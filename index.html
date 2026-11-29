@@ -15059,3 +15059,164 @@ setInterval(renderPlanTrackerCard, 60000);
   };
 })();
 </script>
+
+
+
+<script>
+(function applyStep9SequentialPartyId502PlusAndExactIdMatchV51() {
+  function parsePartyNumericId(idVal) {
+    if (!idVal) return null;
+    const raw = String(idVal).trim();
+    // Match P-502, P502, p_0502, or pure number like 502
+    const m1 = raw.match(/^P[-_]?0*(\d+)$/i);
+    if (m1) {
+      const n = parseInt(m1[1], 10);
+      return isNaN(n) ? null : n;
+    }
+    const m2 = raw.match(/^(\d+)$/);
+    if (m2) {
+      const n = parseInt(m2[1], 10);
+      return isNaN(n) ? null : n;
+    }
+    return null;
+  }
+
+  function formatPartyId502Plus(num) {
+    const safeNum = Math.max(502, parseInt(num, 10) || 502);
+    const strN = String(safeNum);
+    return `P-${strN.length >= 3 ? strN : strN.padStart(3, "0")}`;
+  }
+
+  // Strictly sequential from highest existing Party ID, starting at 502 when existing max < 502
+  function computeNextPartyId502Plus() {
+    let maxNum = 501;
+    (state.parties || []).forEach(p => {
+      const n = parsePartyNumericId(p && p.id);
+      if (n !== null && n > maxNum) {
+        maxNum = n;
+      }
+    });
+    return formatPartyId502Plus(maxNum + 1);
+  }
+
+  // Ensure merge preserves every unique party by exact ID and never lets one party overwrite another
+  function mergePartiesSafelyById(localArr, sheetArr) {
+    const map = new Map();
+    (sheetArr || []).forEach(p => {
+      if (p && p.id) {
+        const key = String(p.id).trim();
+        map.set(key, { ...p, id: key });
+      }
+    });
+    (localArr || []).forEach(p => {
+      if (p && p.id) {
+        const key = String(p.id).trim();
+        if (!map.has(key)) {
+          map.set(key, { ...p, id: key });
+        }
+      }
+    });
+    return Array.from(map.values());
+  }
+
+  // Override savePartyRecord so:
+  // 1) New party ALWAYS gets the next sequential ID after 501 (P-502, P-503, P-504...) — never reusing/overwriting earlier IDs
+  // 2) Editing ONLY updates the exact matching party.id
+  // 3) Adding a new party ALWAYS appends a fresh entry with its own unique ID and syncs to Parties_Master
+  window.savePartyRecord = function(e) {
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
+
+    const editId = (document.getElementById("editPartyId")?.value || "").trim();
+    const nameVal = (document.getElementById("newPartyName")?.value || "").trim();
+    const fatherVal = (document.getElementById("newPartyFather")?.value || "").trim();
+    const gName = (document.getElementById("newPartyGuarantor")?.value || "").trim() || "-";
+    const gPhone = (document.getElementById("newPartyGuarantorPhone")?.value || "").trim() || "-";
+    const roleVal = document.getElementById("newPartyRole")?.value || "Farmer";
+    const villageVal = (document.getElementById("newPartyVillage")?.value || "").trim();
+    const phoneVal = (document.getElementById("newPartyPhone")?.value || "").trim();
+    const openBal = Number(document.getElementById("newPartyOpenBal")?.value) || 0;
+
+    if (!nameVal) {
+      alert("कृपया पार्टी / किसान का नाम दर्ज करें।");
+      return;
+    }
+
+    if (!Array.isArray(state.parties)) state.parties = [];
+
+    const existingParty = editId
+      ? state.parties.find(x => String(x.id).trim() === editId)
+      : null;
+
+    const assignedId = existingParty
+      ? String(existingParty.id).trim()
+      : computeNextPartyId502Plus();
+
+    const partyObj = {
+      id: assignedId,
+      name: nameVal,
+      father: fatherVal || "-",
+      guarantor: gName,
+      guarantorPhone: gPhone,
+      role: roleVal,
+      village: villageVal || "-",
+      phone: phoneVal || "-",
+      openingBal: openBal,
+      createdDate: (existingParty && existingParty.createdDate)
+        ? existingParty.createdDate
+        : new Date().toISOString().slice(0, 10)
+    };
+
+    if (existingParty) {
+      const idx = state.parties.findIndex(x => String(x.id).trim() === assignedId);
+      if (idx !== -1) state.parties[idx] = partyObj;
+    } else {
+      // Guarantee no accidental collision
+      if (state.parties.some(x => String(x.id).trim() === assignedId)) {
+        let bump = parsePartyNumericId(assignedId) || 502;
+        while (state.parties.some(x => parsePartyNumericId(x.id) === bump)) {
+          bump++;
+        }
+        partyObj.id = formatPartyId502Plus(bump);
+      }
+      state.parties.push(partyObj);
+    }
+
+    saveState();
+    if (typeof syncToGoogleSheet === "function") {
+      syncToGoogleSheet({
+        sheetTab: "Parties_Master",
+        actionType: "UPSERT",
+        ...partyObj,
+        seasonYear: typeof getSeasonYear === "function" ? getSeasonYear(partyObj.createdDate) : ""
+      });
+    }
+
+    const notice = document.getElementById("partySavedNotice");
+    if (notice) {
+      notice.textContent = `✓ "${partyObj.name}" (${partyObj.id}) सेव हो गई`;
+      notice.classList.remove("hidden");
+      setTimeout(() => notice.classList.add("hidden"), 2500);
+    }
+
+    if (typeof resetPartyForm === "function") resetPartyForm();
+    if (typeof renderPartyList === "function") renderPartyList();
+    if (typeof renderPartyDuesSummaryTable === "function") renderPartyDuesSummaryTable();
+    if (typeof selectPartyLedger === "function") selectPartyLedger(partyObj.id);
+    if (typeof renderDashboard === "function") renderDashboard();
+  };
+
+  // Patch syncFromSheetTruth so parties never overwrite/replace each other during background sync
+  const _origSyncFromSheetV9 = typeof syncFromSheetTruth === "function" ? syncFromSheetTruth : null;
+  if (_origSyncFromSheetV9) {
+    window.syncFromSheetTruth = function(isBackground = false) {
+      const prevParties = Array.isArray(state.parties) ? [...state.parties] : [];
+      const res = _origSyncFromSheetV9.apply(this, arguments);
+      if (Array.isArray(state.parties)) {
+        state.parties = mergePartiesSafelyById(prevParties, state.parties);
+        saveState();
+      }
+      return res;
+    };
+  }
+})();
+</script>
