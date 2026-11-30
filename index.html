@@ -51,6 +51,23 @@
       imgEl.onerror = null;
       imgEl.src = "https://placehold.co/120x120/fef3c7/92400e?text=10%25";
     };
+
+    window.handleCoolArtWhiteLogoFallback = function (imgEl) {
+      if (!imgEl) return;
+      imgEl.onerror = null;
+      imgEl.style.visibility = "hidden";
+    };
+
+    window.handleCoolArtDarkLogoFallback = function (imgEl) {
+      if (!imgEl) return;
+      if (!imgEl.dataset.fallbackStage) {
+        imgEl.dataset.fallbackStage = "1";
+        imgEl.src = "cool art logo.png";
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.style.visibility = "hidden";
+    };
   </script>
 
   <style>
@@ -381,7 +398,7 @@
 
           <img
             src="cool-art-logo white.png"
-            onerror="this.onerror=null;this.src='cool-art-logo.png';"
+            onerror="handleCoolArtWhiteLogoFallback(this)"
             alt="CoolArt®"
             class="h-6 sm:h-7 object-contain"
           />
@@ -631,7 +648,7 @@
         <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
           <div class="flex items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-              <img src="cool-art-logo white.png" onerror="this.onerror=null;this.src='cool-art-logo.png';" alt="CoolArt®" class="h-8 object-contain" />
+              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
               <div class="w-px h-9 bg-slate-600/70"></div>
               <div>
                 <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
@@ -737,7 +754,7 @@
         <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
           <div class="flex items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-              <img src="cool-art-logo white.png" onerror="this.onerror=null;this.src='cool-art-logo.png';" alt="CoolArt®" class="h-8 object-contain" />
+              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
               <div class="w-px h-9 bg-slate-600/70"></div>
               <div>
                 <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
@@ -909,7 +926,7 @@
             <div class="flex items-center gap-3.5 sm:gap-4">
               <img
                 src="cool-art-logo white.png"
-                onerror="this.onerror=null;this.src='cool-art-logo.png';"
+                onerror="handleCoolArtWhiteLogoFallback(this)"
                 alt="CoolArt®"
                 class="h-7 sm:h-9 object-contain shrink-0"
               />
@@ -1130,7 +1147,7 @@
             <!-- 5. Clean Branded Invoice Bottom Strip -->
             <div class="pt-3 mt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
               <div class="flex items-center gap-1.5">
-                <img src="cool art logo_2.png" onerror="this.onerror=null;this.src='cool art logo.png';" alt="CoolArt®" class="h-3.5 object-contain" />
+                <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3.5 object-contain" />
                 <span class="font-semibold text-[#0f2454]">CoolArt® • You Think, We Make</span>
               </div>
               <div class="flex items-center gap-1.5">
@@ -1233,7 +1250,7 @@
             <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
               <div class="flex items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
-                  <img src="cool-art-logo white.png" onerror="this.onerror=null;this.src='cool-art-logo.png';" alt="CoolArt®" class="h-8 object-contain" />
+                  <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
                   <div class="w-px h-9 bg-slate-600/70"></div>
                   <div>
                     <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
@@ -1391,7 +1408,7 @@
         <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
           <div class="flex items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-              <img src="cool-art-logo white.png" onerror="this.onerror=null;this.src='cool-art-logo.png';" alt="CoolArt®" class="h-8 object-contain" />
+              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
               <div class="w-px h-9 bg-slate-600/70"></div>
               <div>
                 <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
@@ -1512,7 +1529,7 @@
         <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
           <div class="flex items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-              <img src="cool-art-logo white.png" onerror="this.onerror=null;this.src='cool-art-logo.png';" alt="CoolArt®" class="h-8 object-contain" />
+              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
               <div class="w-px h-9 bg-slate-600/70"></div>
               <div>
                 <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
@@ -1572,7 +1589,7 @@
     <footer id="fixedAppFooter" class="fixed bottom-0 left-0 lg:left-[260px] right-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200/90 px-3 sm:px-6 py-1.5 sm:py-2">
       <div class="max-w-[1260px] mx-auto flex flex-wrap items-center justify-between gap-1.5 text-[9.5px] sm:text-[11.5px] text-slate-600">
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <img src="cool art logo_2.png" onerror="this.onerror=null;this.src='cool art logo.png';" alt="CoolArt®" class="h-3 sm:h-4 object-contain" />
+          <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3 sm:h-4 object-contain" />
           <span>© 2026 <strong class="text-[#0f2454]">Cool Art®</strong>. All Rights Reserved.</span>
         </div>
         <div class="flex items-center gap-1.5">
@@ -1634,7 +1651,7 @@
       <div id="brandedReminderCaptureBox" class="rounded-2xl border border-slate-300 overflow-hidden bg-white shadow-md">
         <div class="bg-[#0b162c] text-white px-4 py-3.5 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
-            <img src="cool-art-logo white.png" onerror="this.onerror=null;this.src='cool-art-logo.png';" alt="CoolArt®" class="h-6 object-contain" />
+            <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-6 object-contain" />
             <div class="w-px h-7 bg-slate-600"></div>
             <div>
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
@@ -1650,7 +1667,7 @@
 
         <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 text-[9px] text-slate-500">
           <div class="flex items-center gap-1.5">
-            <img src="cool art logo_2.png" onerror="this.onerror=null;this.src='cool art logo.png';" alt="CoolArt®" class="h-3 object-contain" />
+            <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3 object-contain" />
             <span class="font-semibold text-[#0f2454]">CoolArt® • You Think, We Make</span>
           </div>
           <div class="flex items-center gap-1">
@@ -3100,206 +3117,57 @@
     }
 
     async function downloadElementAsA4PDF(elementId, filenamePrefix) {
-      const el = document.getElementById(elementId);
-      if (!el || !window.html2canvas || !window.jspdf) {
+      const srcEl = document.getElementById(elementId);
+      if (!srcEl || !window.html2canvas || !window.jspdf) {
         window.print();
         return;
       }
-      showToast({ title: "Preparing Auto-Fit A4 PDF", subtitle: "Scaling layout to fit cleanly on 1 A4 page...", theme: "teal" });
-      const canvas = await window.html2canvas(el, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
-      const imgData = canvas.toDataURL("image/jpeg", 0.95);
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
-      const pageW = pdf.internal.pageSize.getWidth();
-      const pageH = pdf.internal.pageSize.getHeight();
-      const margin = 18;
-      const maxW = pageW - margin * 2;
-      const maxH = pageH - margin * 2;
-      const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
-      const renderW = canvas.width * ratio;
-      const renderH = canvas.height * ratio;
-      const offsetX = (pageW - renderW) / 2;
-      pdf.addImage(imgData, "JPEG", offsetX, margin, renderW, renderH);
-      pdf.save(`${filenamePrefix}_${getTodayISO()}.pdf`);
-      showToast({ title: "A4 PDF Downloaded", subtitle: "Ready to share on WhatsApp or print", theme: "emerald" });
-    }
+      showToast({ title: "Preparing Auto-Fit A4 PDF", subtitle: "Fitting full A4 width cleanly without clipping...", theme: "teal" });
 
-    async function downloadStudioInvoiceA4PDF() {
-      const prevMode = state.studioMode;
-      const invId = document.getElementById("invIdInput")?.value || "Invoice";
-      setStudioMode("preview");
-      setTimeout(async () => {
-        await downloadElementAsA4PDF("studioA4SheetWrapper", `CoolArt_${invId}`);
-        if (prevMode === "edit") setStudioMode("edit");
-      }, 100);
-    }
+      // Clone into an offscreen 794px A4 container with overflow:visible so no column or digit is ever clipped
+      const host = document.createElement("div");
+      host.style.position = "fixed";
+      host.style.left = "-9999px";
+      host.style.top = "0";
+      host.style.width = "794px";
+      host.style.background = "#ffffff";
+      host.style.zIndex = "-1";
 
-    function printStudioInvoiceA4() {
-      const prevMode = state.studioMode;
-      setStudioMode("preview");
-      setTimeout(() => {
-        window.print();
-        setStudioMode(prevMode);
-      }, 120);
-    }
+      const clone = srcEl.cloneNode(true);
+      clone.style.width = "794px";
+      clone.style.maxWidth = "794px";
+      clone.style.overflow = "visible";
+      clone.querySelectorAll(".overflow-x-auto, .overflow-hidden").forEach((box) => {
+        box.style.overflow = "visible";
+      });
+      host.appendChild(clone);
+      document.body.appendChild(host);
 
-    function shareStudioInvoiceWhatsApp() {
-      const invId = document.getElementById("invIdInput")?.value || "";
-      const dateStr = formatDateDMY(document.getElementById("invDateInput")?.value || "");
-      const cid = document.getElementById("invClientSelect")?.value;
-      const client = state.clients.find((c) => c.client_id === cid);
-      const netStr = document.getElementById("studioNetDisplay")?.textContent || "₹0.00";
-      const dueStr = document.getElementById("studioBalanceDisplay")?.textContent || "₹0.00";
-
-      const msg =
-        `नमस्ते *${client ? client.name : "Sir/Madam"}*,\n` +
-        `*CoolArt® — You Think, We Make*\n` +
-        `• Invoice No: *${invId}*\n` +
-        `• Date: *${dateStr}*\n` +
-        `• Total Amount: *${netStr}*\n` +
-        `• Balance Due: *${dueStr}*\n\n` +
-        `UPI Payment ID: *9458614610-2@ybl*\n` +
-        `Thank you for your business with CoolArt®!`;
-
-      const digits = client && client.phone ? client.phone.replace(/\D/g, "") : "";
-      const waPhone = digits.length === 10 ? "91" + digits : digits;
-      window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
-      downloadStudioInvoiceA4PDF();
-    }
-
-    function saveInvoiceFromStudio(createAnother = false) {
-      const cid = document.getElementById("invClientSelect").value;
-      if (!cid) {
-        showToast({ title: "Select Party First", subtitle: "Please select a party before saving invoice", theme: "rose" });
-        return;
-      }
-      const client = state.clients.find((c) => c.client_id === cid);
-      const invId = document.getElementById("invIdInput").value.trim() || generateNextInvoiceId();
-      const date = document.getElementById("invDateInput").value || getTodayISO();
-      const dueDate = document.getElementById("invDueDateInput").value || "";
-      const status = document.getElementById("invStatusSelect").value;
-      const discount = round2(document.getElementById("invDiscountInput").value);
-      const gross = round2(state.studioItems.reduce((s, i) => s + round2(i.total), 0));
-      const net = Math.max(0, round2(gross - discount));
-      const jobCost = round2(document.getElementById("invJobCostInput").value);
-      const netProfit = Math.max(0, round2(net - jobCost));
-      const seva10 = round2(netProfit * 0.1);
-      const notes = document.getElementById("invNotesInput").value.trim();
-      const terms = document.getElementById("invTermsInput").value.trim();
-
-      const invoiceRecord = {
-        invoice_id: invId,
-        client_id: cid,
-        client_name: client ? client.name : "",
-        date,
-        due_date: dueDate,
-        gross_total: gross,
-        discount,
-        net_total: net,
-        job_cost: jobCost,
-        status,
-        notes,
-        terms
-      };
-
-      const existingIdx = state.invoices.findIndex((i) => i.invoice_id === (state.studioEditInvoiceId || invId));
-      if (existingIdx >= 0) {
-        state.invoices[existingIdx] = invoiceRecord;
-      } else {
-        state.invoices.unshift(invoiceRecord);
-      }
-
-      state.invoiceItems = state.invoiceItems.filter((it) => it.invoice_id !== invId);
-      const cleanItems = state.studioItems
-        .filter((it) => it.description.trim() || it.total > 0)
-        .map((it) => ({
-          invoice_id: invId,
-          description: it.description.trim() || "Commercial Service",
-          dimension: it.dimension.trim(),
-          qty: Number(it.qty) || 1,
-          rate: round2(it.rate),
-          total: round2(it.total)
-        }));
-      state.invoiceItems.push(...cleanItems);
-
-      const spotPaid = round2(document.getElementById("invSpotPaidInput").value);
-      if (spotPaid > 0) {
-        const payId = "PAY-" + Date.now().toString().slice(-6);
-        const mode = document.getElementById("invSpotModeInput").value;
-        const payRec = {
-          payment_id: payId,
-          client_id: cid,
-          client_name: client ? client.name : "",
-          invoice_id: invId,
-          date,
-          amount: spotPaid,
-          mode,
-          note: `Spot Payment against ${invId}`
-        };
-        state.payments.unshift(payRec);
-        pushToGoogleSheet({
-          action: "addPayment",
-          sheet: "Payments",
-          keyField: "Payment_ID",
-          row: {
-            Payment_ID: payId,
-            Payment_Date: date,
-            Client_ID: cid,
-            Client_Name: client ? client.name : "",
-            Invoice_ID: invId,
-            Amount_Paid: spotPaid,
-            Payment_Mode: mode,
-            Reference_Note: `Spot Payment against ${invId}`
-          }
+      try {
+        const canvas = await window.html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          width: 794,
+          windowWidth: 794
         });
-      }
-
-      pushToGoogleSheet({
-        action: "upsertInvoice",
-        sheet: "Invoice_Summary",
-        keyField: "Invoice_ID",
-        row: {
-          Invoice_ID: invId,
-          Date: date,
-          Client_ID: cid,
-          Client_Name: client ? client.name : "",
-          Gross_Amount: gross,
-          Discount_Amount: discount,
-          GST_Amount: 0,
-          Net_Total: net,
-          Work_Status: status,
-          Job_Cost: jobCost,
-          Net_Profit: netProfit,
-          "Hanuman_Bank_10%": seva10,
-          Due_Date: dueDate,
-          Notes: notes,
-          Terms: terms,
-          Cost_Items_JSON: JSON.stringify(state.internalCostItems || [])
-        },
-        itemRows: cleanItems.map((it, idx) => ({
-          Invoice_ID: invId,
-          Item_No: idx + 1,
-          Description: it.description,
-          Dimension: it.dimension,
-          Quantity: it.qty,
-          Unit_Rate: it.rate,
-          Total_Amount: it.total
-        }))
-      });
-
-      renderAllViews();
-      showToast({
-        title: `Invoice ${invId} Saved`,
-        subtitle: `${client ? client.name : ""} • ${formatINR(net)} synced to Sheet`,
-        theme: "navy",
-        actionLabel: "View A4",
-        onAction: () => editExistingInvoice(invId, "preview")
-      });
-
-      if (createAnother) {
-        openNewInvoiceStudio(cid);
-      } else {
-        editExistingInvoice(invId, "preview");
+        const imgData = canvas.toDataURL("image/jpeg", 0.96);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 16;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+        const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+        const renderW = canvas.width * ratio;
+        const renderH = canvas.height * ratio;
+        const offsetX = (pageW - renderW) / 2;
+        pdf.addImage(imgData, "JPEG", offsetX, margin, renderW, renderH);
+        pdf.save(`${filenamePrefix}_${getTodayISO()}.pdf`);
+        showToast({ title: "A4 PDF Downloaded", subtitle: "Full width fitted cleanly on 1 A4 page", theme: "emerald" });
+      } finally {
+        document.body.removeChild(host);
       }
     }
 
@@ -3547,29 +3415,29 @@
         .map((e) => {
           running = round2(running + e.debit - e.credit);
           return `
-            <tr class="border-b border-slate-200 whitespace-nowrap">
-              <td class="py-2 px-3 tabular-nums">${formatDateDMY(e.date)}</td>
-              <td class="py-2 px-3 font-semibold text-[#0f2454] tabular-nums">${escapeHtml(e.ref)}</td>
-              <td class="py-2 px-3">${escapeHtml(e.desc)}</td>
-              <td class="py-2 px-3 text-right tabular-nums">${e.debit ? formatINR(e.debit) : "—"}</td>
-              <td class="py-2 px-3 text-right text-emerald-700 tabular-nums">${e.credit ? formatINR(e.credit) : "—"}</td>
-              <td class="py-2 px-3 text-right font-bold text-[#0f2454] tabular-nums">${formatINR(running)}</td>
+            <tr class="border-b border-slate-200 align-top">
+              <td class="py-2 px-2.5 whitespace-nowrap tabular-nums">${formatDateDMY(e.date)}</td>
+              <td class="py-2 px-2.5 font-semibold text-[#0f2454] whitespace-nowrap tabular-nums">${escapeHtml(e.ref)}</td>
+              <td class="py-2 px-2.5 text-slate-700 leading-snug">${escapeHtml(e.desc)}</td>
+              <td class="py-2 px-2.5 text-right whitespace-nowrap tabular-nums">${e.debit ? formatINR(e.debit) : "—"}</td>
+              <td class="py-2 px-2.5 text-right text-emerald-700 whitespace-nowrap tabular-nums">${e.credit ? formatINR(e.credit) : "—"}</td>
+              <td class="py-2 px-2.5 text-right font-bold text-[#0f2454] whitespace-nowrap tabular-nums">${formatINR(running)}</td>
             </tr>`;
         })
         .join("");
 
       sheet.innerHTML = `
         <!-- Dark Midnight-Navy Rounded Banner Header (Exact Screenshot Style) -->
-        <div class="bg-[#0b162c] text-white px-5 sm:px-7 py-4 sm:py-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div class="bg-[#0b162c] text-white px-5 sm:px-7 py-4 sm:py-5 flex flex-row justify-between items-center gap-4">
           <div class="flex items-center gap-3.5 sm:gap-4">
-            <img src="cool-art-logo white.png" onerror="this.onerror=null;this.src='cool-art-logo.png';" alt="CoolArt®" class="h-7 sm:h-9 object-contain shrink-0" />
+            <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-7 sm:h-9 object-contain shrink-0" />
             <div class="w-px h-9 bg-slate-600/75 shrink-0"></div>
             <div>
               <div class="text-xs sm:text-[15px] font-extrabold uppercase tracking-wider text-white leading-tight">COMMERCIAL ACCOUNTS DIVISION</div>
               <div class="text-[10.5px] sm:text-xs text-slate-300 mt-0.5">Branding • Signage • Large-Format Fabrication</div>
             </div>
           </div>
-          <div class="sm:text-right shrink-0">
+          <div class="text-right shrink-0">
             <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider">
               OFFICIAL LEDGER STATEMENT
             </span>
@@ -3591,15 +3459,15 @@
           </div>
 
           <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full text-left border-collapse table-fixed">
               <thead>
                 <tr class="bg-[#0f2454] text-white uppercase text-[10px] whitespace-nowrap">
-                  <th class="py-2 px-3">Date</th>
-                  <th class="py-2 px-3">Ref #</th>
-                  <th class="py-2 px-3">Particulars</th>
-                  <th class="py-2 px-3 text-right">Billed (₹)</th>
-                  <th class="py-2 px-3 text-right">Cleared (₹)</th>
-                  <th class="py-2 px-3 text-right">Balance (₹)</th>
+                  <th class="py-2 px-2.5 w-[13%]">Date</th>
+                  <th class="py-2 px-2.5 w-[19%]">Ref #</th>
+                  <th class="py-2 px-2.5 w-[32%]">Particulars</th>
+                  <th class="py-2 px-2.5 text-right w-[12%]">Billed (₹)</th>
+                  <th class="py-2 px-2.5 text-right w-[12%]">Cleared (₹)</th>
+                  <th class="py-2 px-2.5 text-right w-[12%]">Balance (₹)</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml || `<tr><td colspan="6" class="py-4 text-center text-slate-400">No ledger transactions yet</td></tr>`}</tbody>
@@ -3608,7 +3476,7 @@
 
           <div class="pt-3 mt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
             <div class="flex items-center gap-1.5">
-              <img src="cool art logo_2.png" onerror="this.onerror=null;this.src='cool art logo.png';" alt="CoolArt®" class="h-3.5 object-contain" />
+              <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3.5 object-contain" />
               <span class="font-semibold text-[#0f2454]">CoolArt® • You Think, We Make</span>
             </div>
             <div class="flex items-center gap-1.5">
