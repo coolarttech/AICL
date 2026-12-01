@@ -16384,3 +16384,129 @@ setInterval(renderPlanTrackerCard, 60000);
 })();
 </script>
 
+
+
+<script>
+(function applyStep15SeparateParchiNoInEditModalAndBagCountLabelV51() {
+  // 1. Replace "कट्टे" with "बैग की संख्या" across UI text/labels in Sales & Purchase (without touching internal IDs or values)
+  function relabelKatteToBagCount() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement) continue;
+      const tag = node.parentElement.tagName;
+      if (tag === "SCRIPT" || tag === "STYLE") continue;
+      if (node.nodeValue && node.nodeValue.includes("कट्टे")) {
+        textNodes.push(node);
+      }
+    }
+    textNodes.forEach(tn => {
+      tn.nodeValue = tn.nodeValue
+        .replace(/कुल कट्टे\s*\/\s*बैग/g, "बैग की संख्या")
+        .replace(/कुल कट्टे/g, "बैग की संख्या")
+        .replace(/कट्टे\s*\/\s*बैग/g, "बैग की संख्या")
+        .replace(/कट्टे/g, "बैग की संख्या");
+    });
+
+    // Also update input placeholders / titles if they contain "कट्टे"
+    document.querySelectorAll("input[placeholder], input[title], select[title], button[title]").forEach(el => {
+      ["placeholder", "title"].forEach(attr => {
+        const val = el.getAttribute(attr);
+        if (val && val.includes("कट्टे")) {
+          el.setAttribute(attr, val.replace(/कट्टे/g, "बैग की संख्या"));
+        }
+      });
+    });
+  }
+
+  // Wrap row rendering functions so dynamic rows also use "बैग की संख्या"
+  const _origRenderSaleRows = typeof window.renderSaleLineRows === "function" ? window.renderSaleLineRows : null;
+  if (_origRenderSaleRows) {
+    window.renderSaleLineRows = function() {
+      const r = _origRenderSaleRows.apply(this, arguments);
+      relabelKatteToBagCount();
+      return r;
+    };
+  }
+  const _origRenderPurRows = typeof window.renderPurchaseLineRows === "function" ? window.renderPurchaseLineRows : null;
+  if (_origRenderPurRows) {
+    window.renderPurchaseLineRows = function() {
+      const r = _origRenderPurRows.apply(this, arguments);
+      relabelKatteToBagCount();
+      return r;
+    };
+  }
+
+  // 2. In Edit Bill Modal (#step8BillEditModal):
+  // Make Bill No. clearly "बिल नं." and add a separate editable "पर्ची संख्या (Parchi No.)" field
+  function ensureEditableParchiNoInEditModal() {
+    const billShow = document.getElementById("s8BillNoShow");
+    if (!billShow || document.getElementById("s8RefNoInput")) return;
+
+    const billCol = billShow.parentElement;
+    if (!billCol) return;
+
+    const billLbl = billCol.querySelector("label");
+    if (billLbl) billLbl.textContent = "बिल नं. (Bill No.)";
+
+    const parchiCol = document.createElement("div");
+    parchiCol.innerHTML = `
+      <label class="block font-bold text-slate-700 mb-1">पर्ची संख्या (Parchi No.)</label>
+      <input type="text" id="s8RefNoInput" placeholder="पर्ची संख्या डालें या बदलें" class="num-clean w-full border border-amber-300 focus:border-amber-500 bg-white rounded-lg px-2.5 py-1.5 font-semibold text-[#132A46]">
+    `;
+    billCol.parentElement.insertBefore(parchiCol, billCol.nextSibling);
+  }
+
+  const _origEditTxS15 = typeof window.editTransaction === "function" ? window.editTransaction : null;
+  if (_origEditTxS15) {
+    window.editTransaction = function(txId) {
+      ensureEditableParchiNoInEditModal();
+      const res = _origEditTxS15.apply(this, arguments);
+      const tx = (state.transactions || []).find(x => String(x.id) === String(txId));
+      const refInput = document.getElementById("s8RefNoInput");
+      if (refInput && tx) {
+        refInput.value = (tx.refNo && String(tx.refNo).trim() && String(tx.refNo).trim() !== "-")
+          ? String(tx.refNo).trim()
+          : "";
+      }
+      return res;
+    };
+  }
+
+  const _origSubmitS8S15 = typeof window.submitStep8BillEdit === "function" ? window.submitStep8BillEdit : null;
+  if (_origSubmitS8S15) {
+    window.submitStep8BillEdit = function(e) {
+      const txId = document.getElementById("s8TxId")?.value;
+      const refInput = document.getElementById("s8RefNoInput");
+      const newRefVal = refInput ? refInput.value.trim() : "";
+
+      // Pre-set refNo on the transaction before _origSubmitS8S15 runs so it preserves & syncs cleanly
+      const idx = (state.transactions || []).findIndex(x => String(x.id) === String(txId));
+      if (idx !== -1) {
+        state.transactions[idx].refNo = newRefVal;
+      }
+
+      const res = _origSubmitS8S15.apply(this, arguments);
+
+      if (idx !== -1 && state.transactions[idx]) {
+        state.transactions[idx].refNo = newRefVal;
+        saveState();
+        if (typeof window.renderSaleHistoryTable === "function") window.renderSaleHistoryTable();
+        if (typeof window.renderPurchaseHistoryTable === "function") window.renderPurchaseHistoryTable();
+        if (typeof window.renderDashboard === "function") window.renderDashboard();
+      }
+      return res;
+    };
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    ensureEditableParchiNoInEditModal();
+    relabelKatteToBagCount();
+    setTimeout(() => {
+      ensureEditableParchiNoInEditModal();
+      relabelKatteToBagCount();
+    }, 250);
+  });
+})();
+</script>
