@@ -17498,3 +17498,89 @@ setInterval(renderPlanTrackerCard, 60000);
   }
 })();
 </script>
+
+
+
+<script>
+(function applyStep20SyncPurchaseItemAcrossAllViewsV51() {
+  function getUpdatedPurchaseItemLabel(tx) {
+    if (!tx) return "";
+    if (Array.isArray(tx.lines) && tx.lines.length) {
+      const names = tx.lines
+        .map(ln => {
+          const raw = ln.itemName || ln.rawName || tx.itemName || "";
+          return typeof window.getFullRawItemTitle === "function" ? window.getFullRawItemTitle(raw) : raw;
+        })
+        .filter(Boolean);
+      if (names.length) return Array.from(new Set(names)).join(", ");
+    }
+    const base = tx.itemName || "";
+    return typeof window.getFullRawItemTitle === "function" ? window.getFullRawItemTitle(base) : base;
+  }
+
+  // Re-render Purchase History Table with exact updated item label
+  const _origRenderPurHistS20 = typeof window.renderPurchaseHistoryTable === "function" ? window.renderPurchaseHistoryTable : null;
+  window.renderPurchaseHistoryTable = function() {
+    if (_origRenderPurHistS20) _origRenderPurHistS20.apply(this, arguments);
+    const tb = document.getElementById("purchaseHistoryTableBody");
+    if (!tb) return;
+    const allPur = (state.transactions || []).filter(t => t.type === "PURCHASE");
+    const list = typeof filterEntriesByPeriod === "function" ? filterEntriesByPeriod(allPur, activePurchasePeriodFilter) : allPur;
+    const rows = Array.from(tb.querySelectorAll("tr"));
+    rows.forEach((tr, idx) => {
+      const tx = list[idx];
+      if (!tx) return;
+      const label = getUpdatedPurchaseItemLabel(tx);
+      const wtKg = Number(tx.netKg || tx.grossKg || 0);
+      const qtlText = `${(wtKg / 100).toFixed(2)} Qtl`;
+      const descTd = tr.querySelector("td:nth-child(4)");
+      if (descTd && label) {
+        const bEl = descTd.querySelector("b");
+        if (bEl) {
+          bEl.textContent = label;
+        } else {
+          descTd.innerHTML = `<b>${label}</b> — <span class="num-clean font-semibold text-slate-700">${qtlText}</span>`;
+        }
+      }
+    });
+  };
+
+  // Re-render Party Ledger & Drawer & Dashboard whenever any transaction is updated
+  const _origSubmitS20 = typeof window.submitStep8BillEdit === "function" ? window.submitStep8BillEdit : null;
+  if (_origSubmitS20) {
+    window.submitStep8BillEdit = function(e) {
+      const res = _origSubmitS20.apply(this, arguments);
+      const txId = String(document.getElementById("s8TxId")?.value || "").trim();
+      const tx = (state.transactions || []).find(x => String(x.id) === txId);
+      if (tx && tx.type === "PURCHASE") {
+        const label = getUpdatedPurchaseItemLabel(tx);
+        if (label) {
+          tx.itemName = label;
+          if (Array.isArray(tx.lines) && tx.lines.length) {
+            tx.lines = tx.lines.map(ln => ({
+              ...ln,
+              itemName: ln.itemName ? (typeof window.getFullRawItemTitle === "function" ? window.getFullRawItemTitle(ln.itemName) : ln.itemName) : label
+            }));
+          }
+          const wtKg = Number(tx.netKg || tx.grossKg || 0);
+          tx.note = `${label} • कुल वजन: ${(wtKg / 100).toFixed(2)} क्विंटल (${wtKg.toLocaleString("en-IN")} Kg शुद्ध)`;
+          if (typeof saveState === "function") saveState();
+        }
+      }
+      if (typeof window.renderPurchaseHistoryTable === "function") window.renderPurchaseHistoryTable();
+      if (typeof window.renderSaleHistoryTable === "function") window.renderSaleHistoryTable();
+      if (typeof window.renderVoucherHistoryTable === "function") window.renderVoucherHistoryTable();
+      if (typeof renderDashboard === "function") renderDashboard();
+      if (typeof renderPartyList === "function") renderPartyList();
+      if (typeof selectedPartyLedgerId !== "undefined" && selectedPartyLedgerId && typeof selectPartyLedger === "function") {
+        selectPartyLedger(selectedPartyLedgerId);
+      }
+      const drawer = document.getElementById("recordsDrawer");
+      if (drawer && !drawer.classList.contains("translate-x-full") && typeof renderRecordsDrawerBody === "function") {
+        renderRecordsDrawerBody();
+      }
+      return res;
+    };
+  }
+})();
+</script>
