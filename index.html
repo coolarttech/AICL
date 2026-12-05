@@ -16929,3 +16929,291 @@ setInterval(renderPlanTrackerCard, 60000);
   };
 })();
 </script>
+
+
+
+<script>
+(function applyStep18FixEditModalSelectValueAndStateSyncV51() {
+  function num18(v) {
+    if (typeof window.cleanNum === "function") return Number(window.cleanNum(v)) || 0;
+    return Number(String(v ?? "").replace(/[^0-9.-]/g, "")) || 0;
+  }
+
+  // Find the matching <option> value in a select element for a given item text/name/id
+  function matchOptionValue(selEl, targetVal) {
+    if (!selEl) return "";
+    const t = String(targetVal || "").trim();
+    if (!t) return "";
+    const opts = Array.from(selEl.options || []);
+    // 1. Exact value match
+    let found = opts.find(o => String(o.value).trim() === t);
+    if (found) return found.value;
+    // 2. Exact visible text match
+    found = opts.find(o => String(o.textContent).trim() === t);
+    if (found) return found.value;
+    // 3. Starts-with match (e.g. "धान" matches "धान (PR 126 | वर्ग: ...)")
+    found = opts.find(o => String(o.textContent).trim().startsWith(t + " ") || String(o.textContent).trim().startsWith(t + "("));
+    if (found) return found.value;
+    // 4. Contains match
+    found = opts.find(o => String(o.textContent).trim().includes(t) || String(o.value).trim().includes(t));
+    return found ? found.value : "";
+  }
+
+  function syncSelectDisplayFromValue(selEl) {
+    if (!selEl) return;
+    const chosen = selEl.value || selEl.dataset.picked || "";
+    const matched = matchOptionValue(selEl, chosen) || chosen;
+    if (matched && selEl.value !== matched) {
+      selEl.value = matched;
+    }
+    selEl.dataset.picked = selEl.value || matched || "";
+    const opt = selEl.selectedOptions && selEl.selectedOptions[0];
+    if (opt) opt.selected = true;
+  }
+
+  // Bind change/input on #s8PurRowsBody and #s8SaleRowsBody so selecting any item immediately updates state & totals
+  function bindEditModalRowListeners() {
+    const purBody = document.getElementById("s8PurRowsBody");
+    if (purBody && !purBody.dataset.s18Bound) {
+      purBody.dataset.s18Bound = "1";
+      purBody.addEventListener("change", function(ev) {
+        const sel = ev.target.closest("select.s8-pur-item");
+        if (sel) {
+          sel.dataset.picked = sel.value || "";
+          const modal = document.getElementById("step8BillEditModal");
+          if (modal) modal.dataset.s16UserDirty = "1";
+          if (typeof window.recalcStep8Modal === "function") window.recalcStep8Modal();
+        }
+      }, true);
+    }
+
+    const saleBody = document.getElementById("s8SaleRowsBody");
+    if (saleBody && !saleBody.dataset.s18Bound) {
+      saleBody.dataset.s18Bound = "1";
+      saleBody.addEventListener("change", function(ev) {
+        const sel = ev.target.closest("select.s8-sale-item");
+        if (sel) {
+          sel.dataset.picked = sel.value || "";
+          const modal = document.getElementById("step8BillEditModal");
+          if (modal) modal.dataset.s16UserDirty = "1";
+          if (typeof window.recalcStep8Modal === "function") window.recalcStep8Modal();
+        }
+      }, true);
+    }
+  }
+
+  // Ensure every row's <select class="s8-pur-item"> has its .value properly selected after opening/populating
+  function fixAllPurSelectsInModal(tx) {
+    bindEditModalRowListeners();
+    const purBody = document.getElementById("s8PurRowsBody");
+    if (!purBody) return;
+    const selects = Array.from(purBody.querySelectorAll("select.s8-pur-item"));
+    const lines = Array.isArray(tx?.lines) && tx.lines.length ? tx.lines : [];
+    selects.forEach((sel, idx) => {
+      const ln = lines[idx] || tx || {};
+      const candidate = (ln.rawName && String(ln.rawName).trim())
+        || (ln.itemName && String(ln.itemName).trim())
+        || (tx?.itemName && String(tx.itemName).trim())
+        || sel.dataset.picked
+        || sel.value
+        || "";
+      const matchedVal = matchOptionValue(sel, candidate) || candidate;
+      if (matchedVal) {
+        sel.value = matchedVal;
+        sel.dataset.picked = matchedVal;
+      }
+      syncSelectDisplayFromValue(sel);
+    });
+  }
+
+  const _origEditTxS18 = typeof window.editTransaction === "function" ? window.editTransaction : null;
+  if (_origEditTxS18) {
+    window.editTransaction = function(txId) {
+      const res = _origEditTxS18.apply(this, arguments);
+      const tx = (state.transactions || []).find(x => String(x.id) === String(txId));
+      fixAllPurSelectsInModal(tx);
+      setTimeout(() => {
+        const curTx = (state.transactions || []).find(x => String(x.id) === String(txId)) || tx;
+        fixAllPurSelectsInModal(curTx);
+      }, 60);
+      return res;
+    };
+  }
+
+  // Save edited bill cleanly: reads selected item, updates state.transactions + localStorage + Sheet + Receipt modal
+  window.submitStep8BillEdit = function(e) {
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
+    const modal = document.getElementById("step8BillEditModal");
+    if (modal) {
+      modal.dataset.s16UserDirty = "0";
+      modal.dataset.s16EditingId = "";
+    }
+
+    const txId = String(document.getElementById("s8TxId")?.value || "").trim();
+    const tType = String(document.getElementById("s8TxType")?.value || "").trim();
+    const idx = (state.transactions || []).findIndex(x => String(x.id) === txId);
+    if (idx === -1) return;
+
+    const oldTx = state.transactions[idx];
+    const pid = document.getElementById("s8PartySelect")?.value || oldTx.partyId;
+    const dateVal = document.getElementById("s8Date")?.value || oldTx.date;
+    const lotNo = (document.getElementById("s8LotNo")?.value || "").trim() || "-";
+    const paid = num18(document.getElementById("s8PaidAmt")?.value);
+    const refInput = document.getElementById("s8RefNoInput");
+    const refNo = refInput ? refInput.value.trim() : (oldTx.refNo || "");
+
+    let updatedTx = {
+      ...oldTx,
+      partyId: pid,
+      date: dateVal,
+      seasonYear: typeof getSeasonYear === "function" ? getSeasonYear(dateVal) : oldTx.seasonYear,
+      lotNo,
+      refNo,
+      paid
+    };
+
+    if (tType === "SALE") {
+      const trs = Array.from(document.querySelectorAll("#s8SaleRowsBody tr"));
+      let totalKg = 0, subTotal = 0, totalBags = 0, totalExtra = 0;
+      const fullTitles = [];
+      const cleanLines = trs.map((tr, i) => {
+        const sel = tr.querySelector(".s8-sale-item");
+        const itemId = sel ? (sel.value || sel.dataset.picked || "") : "";
+        const qty = num18(tr.querySelector(".s8-sale-qty")?.value);
+        const packKg = num18(tr.querySelector(".s8-sale-pack")?.value);
+        const extraKg = num18(tr.querySelector(".s8-sale-extra")?.value);
+        const rate = num18(tr.querySelector(".s8-sale-rate")?.value);
+        const lKg = Math.max(0, (qty * packKg) + extraKg);
+        const lAmt = Math.round(lKg * rate);
+        totalKg += lKg;
+        subTotal += lAmt;
+        totalBags += qty;
+        totalExtra += extraKg;
+        const it = (state.saleItems || []).find(x => String(x.id) === String(itemId));
+        const fullTitle = typeof window.getFullSaleItemTitle === "function"
+          ? window.getFullSaleItemTitle(itemId, it?.name || "", it?.category || "")
+          : (it?.name || oldTx.itemName || "Seed Sale");
+        if (fullTitle) fullTitles.push(fullTitle);
+        return {
+          lineNo: i + 1,
+          itemId,
+          itemName: fullTitle,
+          rawName: it ? it.name : fullTitle,
+          category: it ? (it.category || "-") : "-",
+          packKg, qty, extraKg, rate, totalKg: lKg, amount: lAmt
+        };
+      });
+      const joinedTitle = fullTitles.length ? Array.from(new Set(fullTitles)).join(", ") : oldTx.itemName;
+      updatedTx = {
+        ...updatedTx,
+        itemId: cleanLines[0]?.itemId || oldTx.itemId,
+        itemName: joinedTitle,
+        packKg: Number(cleanLines[0]?.packKg) || 0,
+        qty: totalBags,
+        extraKg: totalExtra,
+        totalKg,
+        rate: Number(cleanLines[0]?.rate) || oldTx.rate || 0,
+        subTotal,
+        amount: subTotal,
+        lines: cleanLines,
+        note: `${joinedTitle} • कुल वजन: ${(totalKg / 100).toFixed(2)} क्विंटल (${totalKg.toLocaleString("en-IN")} Kg)`
+      };
+    } else if (tType === "PURCHASE") {
+      const kPct = num18(document.getElementById("s8KaddaPct")?.value);
+      const labor = num18(document.getElementById("s8LaborDed")?.value);
+      const trans = num18(document.getElementById("s8TransDed")?.value);
+      const trs = Array.from(document.querySelectorAll("#s8PurRowsBody tr"));
+
+      let grossKg = 0, netKg = 0, grossAmount = 0, totalBags = 0, totalExtra = 0;
+      const fullTitles = [];
+      const cleanLines = trs.map((tr, i) => {
+        const sel = tr.querySelector(".s8-pur-item");
+        const prevLineRaw = Array.isArray(oldTx.lines) && oldTx.lines[i] ? (oldTx.lines[i].rawName || oldTx.lines[i].itemName || "") : "";
+        // Read directly from select.value or select.dataset.picked first
+        const pickedFromDom = sel ? String(sel.value || sel.dataset.picked || "").trim() : "";
+        const rawName = pickedFromDom || prevLineRaw;
+        const bagSize = num18(tr.querySelector(".s8-pur-bagsize")?.value) || 50;
+        const bags = num18(tr.querySelector(".s8-pur-bags")?.value);
+        const extraKg = num18(tr.querySelector(".s8-pur-extra")?.value);
+        const rateQtl = num18(tr.querySelector(".s8-pur-rate")?.value);
+        const gKg = Math.max(0, (bags * bagSize) + extraKg);
+        const kKg = Math.round((gKg * kPct) / 100);
+        const nKg = Math.max(0, gKg - kKg);
+        const lAmt = Math.round((nKg / 100) * rateQtl);
+        grossKg += gKg;
+        netKg += nKg;
+        grossAmount += lAmt;
+        totalBags += bags;
+        totalExtra += extraKg;
+        const fullTitle = typeof window.getFullRawItemTitle === "function"
+          ? window.getFullRawItemTitle(rawName)
+          : rawName;
+        if (fullTitle) fullTitles.push(fullTitle);
+        return {
+          lineNo: i + 1,
+          rawName,
+          itemName: fullTitle,
+          bagSize, bags, extraKg, grossKg: gKg, kaddaKg: kKg, netKg: nKg, rateQtl, amount: lAmt
+        };
+      });
+
+      const kaddaKg = Math.round((grossKg * kPct) / 100);
+      const netAmt = Math.max(0, grossAmount - labor - trans);
+      const joinedTitle = fullTitles.length ? Array.from(new Set(fullTitles)).join(", ") : oldTx.itemName;
+
+      updatedTx = {
+        ...updatedTx,
+        kantaSlip: (document.getElementById("s8KantaSlip")?.value || "").trim() || "-",
+        vehicle: (document.getElementById("s8Vehicle")?.value || "").trim() || "-",
+        itemName: joinedTitle,
+        bagSize: Number(cleanLines[0]?.bagSize) || 50,
+        bags: totalBags,
+        extraKg: totalExtra,
+        grossKg, kaddaPct: kPct, kaddaKg, netKg,
+        rateQtl: Number(cleanLines[0]?.rateQtl) || oldTx.rateQtl || 0,
+        labor, trans, deductions: labor + trans,
+        grossAmount, amount: netAmt,
+        lines: cleanLines,
+        note: `${joinedTitle} • कुल वजन: ${(netKg / 100).toFixed(2)} क्विंटल (${netKg.toLocaleString("en-IN")} Kg शुद्ध)`
+      };
+    } else {
+      updatedTx = {
+        ...updatedTx,
+        mode: document.getElementById("s8VchMode")?.value || oldTx.mode || "Cash",
+        amount: paid,
+        note: (document.getElementById("s8VchNote")?.value || "").trim() || oldTx.note
+      };
+    }
+
+    state.transactions[idx] = updatedTx;
+    if (typeof markRecentLocalSave === "function") markRecentLocalSave(updatedTx.id);
+    saveState();
+
+    const partyObj = (state.parties || []).find(x => String(x.id) === String(pid));
+    const runBal = typeof getPartyBalance === "function" ? getPartyBalance(pid) : 0;
+    const sheetTabName = tType === "SALE" ? "Sales_Invoices" : (tType === "PURCHASE" ? "Purchase_Bills" : "Payment_Vouchers");
+    if (typeof syncToGoogleSheet === "function") {
+      syncToGoogleSheet({
+        sheetTab: sheetTabName,
+        actionType: "UPSERT",
+        ...updatedTx,
+        partyName: partyObj ? partyObj.name : "",
+        runningBalance: runBal,
+        createdBy: state.role || "owner"
+      });
+    }
+
+    if (typeof window.closeStep8BillEditModal === "function") window.closeStep8BillEditModal();
+    if (typeof renderDashboard === "function") renderDashboard();
+    if (typeof renderPartyList === "function") renderPartyList();
+    if (typeof window.renderSaleHistoryTable === "function") window.renderSaleHistoryTable();
+    if (typeof window.renderPurchaseHistoryTable === "function") window.renderPurchaseHistoryTable();
+    if (typeof window.renderVoucherHistoryTable === "function") window.renderVoucherHistoryTable();
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    bindEditModalRowListeners();
+    setTimeout(bindEditModalRowListeners, 250);
+  });
+})();
+</script>
