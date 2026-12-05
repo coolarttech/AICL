@@ -17217,3 +17217,284 @@ setInterval(renderPlanTrackerCard, 60000);
   });
 })();
 </script>
+
+
+
+<script>
+(function applyStep19DefinitivePurchaseEditItemFixV51() {
+  function esc19(v) {
+    return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function num19(v) {
+    if (typeof window.cleanNum === "function") return Number(window.cleanNum(v)) || 0;
+    return Number(String(v ?? "").replace(/[^0-9.-]/g, "")) || 0;
+  }
+
+  // Resolve a rawItem from state.rawItems by exact ID, exact full display label, or name
+  function findRawItemExact(val) {
+    const t = String(val || "").trim();
+    if (!t) return null;
+    const list = Array.isArray(state.rawItems) ? state.rawItems : [];
+    // 1. Exact ID match
+    let hit = list.find(i => String(i.id || "").trim() === t);
+    if (hit) return hit;
+    // 2. Exact full display match (e.g. "धान (PR 126 | वर्ग: ...)")
+    hit = list.find(i => {
+      const full = typeof window.formatRawItemDisplay === "function"
+        ? window.formatRawItemDisplay(i)
+        : `${i.name || ""}${i.variety ? " (" + i.variety + ")" : ""}`;
+      return String(full || "").trim() === t;
+    });
+    if (hit) return hit;
+    // 3. Exact name match
+    hit = list.find(i => String(i.name || "").trim() === t);
+    return hit || null;
+  }
+
+  // Unique option value per raw item (using full display title so "धान (PR 126 ...)" != "धान (Saraswati Gold)")
+  window.getRawItemOptionsHtml = function(selectedVal = "") {
+    const base = `<option value="">-- कच्ची फसल / आइटम चुनें --</option>`;
+    const rawList = Array.isArray(state.rawItems) ? state.rawItems : [];
+    if (!rawList.length) {
+      return base + `<option value="" disabled>पहले Item Master में कच्चा आइटम जोड़ें</option>`;
+    }
+    const matchedItem = findRawItemExact(selectedVal);
+    const targetFull = matchedItem
+      ? (typeof window.formatRawItemDisplay === "function" ? window.formatRawItemDisplay(matchedItem) : matchedItem.name)
+      : String(selectedVal || "").trim();
+
+    let foundAny = false;
+    const opts = rawList.map(i => {
+      const fullLbl = typeof window.formatRawItemDisplay === "function"
+        ? window.formatRawItemDisplay(i)
+        : `${i.name || ""}${i.variety ? " (" + i.variety + ")" : ""}`;
+      const isSel = Boolean(targetFull) && (
+        String(fullLbl).trim() === targetFull ||
+        String(i.name || "").trim() === targetFull ||
+        String(i.id || "").trim() === targetFull
+      );
+      if (isSel) foundAny = true;
+      return `<option value="${esc19(fullLbl)}" data-item-id="${esc19(i.id || "")}" data-raw-name="${esc19(i.name || "")}" ${isSel ? "selected" : ""}>${esc19(fullLbl)}</option>`;
+    });
+
+    const fallbackOpt = (!foundAny && targetFull)
+      ? `<option value="${esc19(targetFull)}" selected>${esc19(targetFull)}</option>`
+      : "";
+    return base + fallbackOpt + opts.join("");
+  };
+
+  // Canonical full item title for any raw item value/line
+  window.getFullRawItemTitle = function(itemNameOrId, fallbackName) {
+    const rawKey = String(itemNameOrId || fallbackName || "").trim();
+    if (!rawKey) return "Raw Crop";
+    const hit = findRawItemExact(rawKey);
+    if (hit) {
+      return typeof window.formatRawItemDisplay === "function"
+        ? window.formatRawItemDisplay(hit)
+        : (hit.name || rawKey);
+    }
+    return rawKey;
+  };
+
+  // Save edited bill with 100% deterministic item name & line preservation
+  window.submitStep8BillEdit = function(e) {
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
+    const modal = document.getElementById("step8BillEditModal");
+    if (modal) {
+      modal.dataset.s16UserDirty = "0";
+      modal.dataset.s16EditingId = "";
+    }
+
+    const txId = String(document.getElementById("s8TxId")?.value || "").trim();
+    const tType = String(document.getElementById("s8TxType")?.value || "").trim();
+    const idx = (state.transactions || []).findIndex(x => String(x.id) === txId);
+    if (idx === -1) return;
+
+    const oldTx = state.transactions[idx];
+    const pid = document.getElementById("s8PartySelect")?.value || oldTx.partyId;
+    const dateVal = document.getElementById("s8Date")?.value || oldTx.date;
+    const lotNo = (document.getElementById("s8LotNo")?.value || "").trim() || "-";
+    const paid = num19(document.getElementById("s8PaidAmt")?.value);
+    const refInput = document.getElementById("s8RefNoInput");
+    const refNo = refInput ? refInput.value.trim() : (oldTx.refNo || "");
+
+    let updatedTx = {
+      ...oldTx,
+      partyId: pid,
+      date: dateVal,
+      seasonYear: typeof getSeasonYear === "function" ? getSeasonYear(dateVal) : oldTx.seasonYear,
+      lotNo,
+      refNo,
+      paid
+    };
+
+    if (tType === "SALE") {
+      const trs = Array.from(document.querySelectorAll("#s8SaleRowsBody tr"));
+      let totalKg = 0, subTotal = 0, totalBags = 0, totalExtra = 0;
+      const fullTitles = [];
+      const cleanLines = trs.map((tr, i) => {
+        const sel = tr.querySelector(".s8-sale-item");
+        const itemId = sel ? (sel.value || sel.dataset.picked || "") : "";
+        const qty = num19(tr.querySelector(".s8-sale-qty")?.value);
+        const packKg = num19(tr.querySelector(".s8-sale-pack")?.value);
+        const extraKg = num19(tr.querySelector(".s8-sale-extra")?.value);
+        const rate = num19(tr.querySelector(".s8-sale-rate")?.value);
+        const lKg = Math.max(0, (qty * packKg) + extraKg);
+        const lAmt = Math.round(lKg * rate);
+        totalKg += lKg;
+        subTotal += lAmt;
+        totalBags += qty;
+        totalExtra += extraKg;
+        const it = (state.saleItems || []).find(x => String(x.id) === String(itemId));
+        const fullTitle = typeof window.getFullSaleItemTitle === "function"
+          ? window.getFullSaleItemTitle(itemId, it?.name || "", it?.category || "")
+          : (it?.name || oldTx.itemName || "Seed Sale");
+        if (fullTitle) fullTitles.push(fullTitle);
+        return {
+          lineNo: i + 1,
+          itemId,
+          itemName: fullTitle,
+          rawName: it ? it.name : fullTitle,
+          category: it ? (it.category || "-") : "-",
+          packKg, qty, extraKg, rate, totalKg: lKg, amount: lAmt
+        };
+      });
+      const joinedTitle = fullTitles.length ? Array.from(new Set(fullTitles)).join(", ") : oldTx.itemName;
+      updatedTx = {
+        ...updatedTx,
+        itemId: cleanLines[0]?.itemId || oldTx.itemId,
+        itemName: joinedTitle,
+        packKg: Number(cleanLines[0]?.packKg) || 0,
+        qty: totalBags,
+        extraKg: totalExtra,
+        totalKg,
+        rate: Number(cleanLines[0]?.rate) || oldTx.rate || 0,
+        subTotal,
+        amount: subTotal,
+        lines: cleanLines,
+        note: `${joinedTitle} • कुल वजन: ${(totalKg / 100).toFixed(2)} क्विंटल (${totalKg.toLocaleString("en-IN")} Kg)`
+      };
+    } else if (tType === "PURCHASE") {
+      const kPct = num19(document.getElementById("s8KaddaPct")?.value);
+      const labor = num19(document.getElementById("s8LaborDed")?.value);
+      const trans = num19(document.getElementById("s8TransDed")?.value);
+      const trs = Array.from(document.querySelectorAll("#s8PurRowsBody tr"));
+
+      let grossKg = 0, netKg = 0, grossAmount = 0, totalBags = 0, totalExtra = 0;
+      const fullTitles = [];
+      const cleanLines = trs.map((tr, i) => {
+        const sel = tr.querySelector(".s8-pur-item");
+        const prevLineVal = Array.isArray(oldTx.lines) && oldTx.lines[i]
+          ? (oldTx.lines[i].itemName || oldTx.lines[i].rawName || "")
+          : (oldTx.itemName || "");
+        const chosenVal = sel ? String(sel.value || sel.dataset.picked || "").trim() : "";
+        const effectiveVal = chosenVal || prevLineVal;
+        const fullTitle = window.getFullRawItemTitle(effectiveVal);
+        const matchedObj = findRawItemExact(effectiveVal);
+        const rawShortName = matchedObj ? (matchedObj.name || fullTitle) : fullTitle;
+
+        const bagSize = num19(tr.querySelector(".s8-pur-bagsize")?.value) || 50;
+        const bags = num19(tr.querySelector(".s8-pur-bags")?.value);
+        const extraKg = num19(tr.querySelector(".s8-pur-extra")?.value);
+        const rateQtl = num19(tr.querySelector(".s8-pur-rate")?.value);
+        const gKg = Math.max(0, (bags * bagSize) + extraKg);
+        const kKg = Math.round((gKg * kPct) / 100);
+        const nKg = Math.max(0, gKg - kKg);
+        const lAmt = Math.round((nKg / 100) * rateQtl);
+        grossKg += gKg;
+        netKg += nKg;
+        grossAmount += lAmt;
+        totalBags += bags;
+        totalExtra += extraKg;
+        if (fullTitle) fullTitles.push(fullTitle);
+        return {
+          lineNo: i + 1,
+          rawName: rawShortName,
+          itemName: fullTitle,
+          bagSize, bags, extraKg, grossKg: gKg, kaddaKg: kKg, netKg: nKg, rateQtl, amount: lAmt
+        };
+      });
+
+      const kaddaKg = Math.round((grossKg * kPct) / 100);
+      const netAmt = Math.max(0, grossAmount - labor - trans);
+      const joinedTitle = fullTitles.length ? Array.from(new Set(fullTitles)).join(", ") : "";
+
+      updatedTx = {
+        ...updatedTx,
+        kantaSlip: (document.getElementById("s8KantaSlip")?.value || "").trim() || "-",
+        vehicle: (document.getElementById("s8Vehicle")?.value || "").trim() || "-",
+        itemName: joinedTitle,
+        bagSize: Number(cleanLines[0]?.bagSize) || 50,
+        bags: totalBags,
+        extraKg: totalExtra,
+        grossKg, kaddaPct: kPct, kaddaKg, netKg,
+        rateQtl: Number(cleanLines[0]?.rateQtl) || oldTx.rateQtl || 0,
+        labor, trans, deductions: labor + trans,
+        grossAmount, amount: netAmt,
+        lines: cleanLines,
+        note: `${joinedTitle} • कुल वजन: ${(netKg / 100).toFixed(2)} क्विंटल (${netKg.toLocaleString("en-IN")} Kg शुद्ध)`
+      };
+    } else {
+      updatedTx = {
+        ...updatedTx,
+        mode: document.getElementById("s8VchMode")?.value || oldTx.mode || "Cash",
+        amount: paid,
+        note: (document.getElementById("s8VchNote")?.value || "").trim() || oldTx.note
+      };
+    }
+
+    state.transactions[idx] = updatedTx;
+    if (typeof markRecentLocalSave === "function") markRecentLocalSave(updatedTx.id);
+    saveState();
+
+    const partyObj = (state.parties || []).find(x => String(x.id) === String(pid));
+    const runBal = typeof getPartyBalance === "function" ? getPartyBalance(pid) : 0;
+    const sheetTabName = tType === "SALE" ? "Sales_Invoices" : (tType === "PURCHASE" ? "Purchase_Bills" : "Payment_Vouchers");
+    if (typeof syncToGoogleSheet === "function") {
+      syncToGoogleSheet({
+        sheetTab: sheetTabName,
+        actionType: "UPSERT",
+        ...updatedTx,
+        partyName: partyObj ? partyObj.name : "",
+        runningBalance: runBal,
+        createdBy: state.role || "owner"
+      });
+    }
+
+    if (typeof window.closeStep8BillEditModal === "function") window.closeStep8BillEditModal();
+    if (typeof renderDashboard === "function") renderDashboard();
+    if (typeof renderPartyList === "function") renderPartyList();
+    if (typeof window.renderSaleHistoryTable === "function") window.renderSaleHistoryTable();
+    if (typeof window.renderPurchaseHistoryTable === "function") window.renderPurchaseHistoryTable();
+    if (typeof window.renderVoucherHistoryTable === "function") window.renderVoucherHistoryTable();
+  };
+
+  // Ensure openReceipt shows the exact updated item name on PURCHASE bills
+  const _origOpenReceiptS19 = typeof window.openReceipt === "function" ? window.openReceipt : null;
+  if (_origOpenReceiptS19) {
+    window.openReceipt = function(txId) {
+      const res = _origOpenReceiptS19.apply(this, arguments);
+      const tx = (state.transactions || []).find(x => String(x.id) === String(txId));
+      if (!tx || tx.type !== "PURCHASE") return res;
+      const printArea = document.getElementById("printArea");
+      if (!printArea) return res;
+      const rows = Array.from(printArea.querySelectorAll("tbody tr"));
+      const lines = Array.isArray(tx.lines) && tx.lines.length
+        ? tx.lines
+        : [{ itemName: tx.itemName, rawName: tx.itemName }];
+      rows.forEach((tr, i) => {
+        const ln = lines[i];
+        const titleEl = tr.querySelector("td:nth-child(2) p.font-semibold") || tr.querySelector("td:nth-child(2)");
+        if (ln && titleEl) {
+          const disp = window.getFullRawItemTitle(ln.itemName || ln.rawName || tx.itemName);
+          if (titleEl.tagName === "P") {
+            titleEl.textContent = disp;
+          }
+        }
+      });
+      return res;
+    };
+  }
+})();
+</script>
