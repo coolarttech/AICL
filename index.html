@@ -16510,3 +16510,242 @@ setInterval(renderPlanTrackerCard, 60000);
   });
 })();
 </script>
+
+
+
+<script>
+(function applyStep16FixEditModalItemSelectionStickinessV51() {
+  function esc16(v) {
+    return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function num16(v) {
+    if (typeof window.cleanNum === "function") return Number(window.cleanNum(v)) || 0;
+    return Number(String(v ?? "").replace(/[^0-9.-]/g, "")) || 0;
+  }
+
+  // Track whether user has actively edited a field/dropdown inside the currently open Edit modal
+  function markEditModalDirty() {
+    const m = document.getElementById("step8BillEditModal");
+    if (m) m.dataset.s16UserDirty = "1";
+  }
+
+  // Build raw item <option> list matching exact value or label reliably
+  function buildReliableRawOptions(selectedVal) {
+    const target = String(selectedVal || "").trim();
+    const base = `<option value="">-- कच्ची फसल / आइटम चुनें --</option>`;
+    const rawList = Array.isArray(state.rawItems) ? state.rawItems : [];
+    if (!rawList.length) {
+      return base + (target ? `<option value="${esc16(target)}" selected>${esc16(target)}</option>` : "");
+    }
+    let matchedAny = false;
+    const opts = rawList.map(i => {
+      const fullLbl = typeof window.formatRawItemDisplay === "function"
+        ? window.formatRawItemDisplay(i)
+        : `${i.name || ""}${i.variety ? " (" + i.variety + ")" : ""}`;
+      const isMatch = Boolean(target) && (
+        String(i.name || "").trim() === target ||
+        String(i.id || "").trim() === target ||
+        String(fullLbl || "").trim() === target
+      );
+      if (isMatch) matchedAny = true;
+      const optVal = i.name || fullLbl;
+      return `<option value="${esc16(optVal)}" ${isMatch ? "selected" : ""}>${esc16(fullLbl)}</option>`;
+    });
+    // If target wasn't in state.rawItems, keep it as a selectable option so it never disappears or jumps to another item
+    const extraOpt = (!matchedAny && target) ? `<option value="${esc16(target)}" selected>${esc16(target)}</option>` : "";
+    return base + extraOpt + opts.join("");
+  }
+
+  // Re-render #s8PurRowsBody cleanly and bind change/input listeners so user selection always sticks
+  function renderCleanPurEditRows(lines) {
+    const body = document.getElementById("s8PurRowsBody");
+    if (!body) return;
+    const kPct = Number(document.getElementById("s8KaddaPct")?.value) || 0;
+    const arr = Array.isArray(lines) && lines.length ? lines : [{ rawName: "", itemName: "", bagSize: 50, bags: 0, extraKg: 0, rateQtl: 0 }];
+
+    body.innerHTML = arr.map((ln) => {
+      const bSz = Number(ln.bagSize) || 50;
+      const bCnt = Number(ln.bags) || 0;
+      const eKg = Number(ln.extraKg) || 0;
+      const rQtl = Number(ln.rateQtl) || 0;
+      const gKg = Math.max(0, (bCnt * bSz) + eKg);
+      const nKg = Math.max(0, gKg - Math.round((gKg * kPct) / 100));
+      const lAmt = Math.round((nKg / 100) * rQtl);
+      const chosenItem = (ln.rawName && String(ln.rawName).trim()) ? String(ln.rawName).trim() : String(ln.itemName || "").trim();
+
+      return `
+        <tr class="bg-white">
+          <td class="p-1.5 border-r border-slate-200 min-w-[180px]">
+            <select class="s8-pur-item w-full border border-slate-300 rounded px-2 py-1 font-semibold bg-white text-[#132A46]" onchange="this.dataset.picked=this.value;document.getElementById('step8BillEditModal').dataset.s16UserDirty='1';recalcStep8Modal();">
+              ${buildReliableRawOptions(chosenItem)}
+            </select>
+          </td>
+          <td class="p-1.5 border-r border-slate-200 w-20"><input type="text" inputmode="decimal" value="${bSz}" oninput="this.value=cleanNum(this.value);document.getElementById('step8BillEditModal').dataset.s16UserDirty='1';recalcStep8Modal();" class="s8-pur-bagsize num-clean w-full border border-slate-300 rounded px-2 py-1 text-right"></td>
+          <td class="p-1.5 border-r border-slate-200 w-20"><input type="text" inputmode="numeric" value="${bCnt}" oninput="this.value=cleanNum(this.value);document.getElementById('step8BillEditModal').dataset.s16UserDirty='1';recalcStep8Modal();" class="s8-pur-bags num-clean w-full border border-slate-300 rounded px-2 py-1 text-right font-semibold"></td>
+          <td class="p-1.5 border-r border-slate-200 w-24"><input type="text" inputmode="decimal" value="${eKg}" oninput="this.value=cleanNum(this.value);document.getElementById('step8BillEditModal').dataset.s16UserDirty='1';recalcStep8Modal();" class="s8-pur-extra num-clean w-full border border-slate-300 rounded px-2 py-1 text-right"></td>
+          <td class="p-1.5 border-r border-slate-200 w-24"><input type="text" inputmode="decimal" value="${rQtl}" oninput="this.value=cleanNum(this.value);document.getElementById('step8BillEditModal').dataset.s16UserDirty='1';recalcStep8Modal();" class="s8-pur-rate num-clean w-full border border-slate-300 rounded px-2 py-1 text-right font-semibold"></td>
+          <td class="s8-row-tot p-1.5 border-r border-slate-200 text-right num-clean font-bold text-sky-800 whitespace-nowrap">${nKg.toLocaleString("en-IN")} Kg • ₹${lAmt.toLocaleString("en-IN")}</td>
+          <td class="p-1.5 text-center">${arr.length > 1 ? `<button type="button" onclick="this.closest('tr').remove();document.getElementById('step8BillEditModal').dataset.s16UserDirty='1';recalcStep8Modal();" class="text-rose-600 font-bold underline cursor-pointer">✕</button>` : "—"}</td>
+        </tr>
+      `;
+    }).join("");
+
+    // Explicitly set .value on each select so browser DOM selection matches chosenItem
+    const selects = body.querySelectorAll("select.s8-pur-item");
+    selects.forEach((sel, i) => {
+      const ln = arr[i] || {};
+      const val = (ln.rawName && String(ln.rawName).trim()) ? String(ln.rawName).trim() : String(ln.itemName || "").trim();
+      if (val) {
+        sel.value = val;
+        if (!sel.value && typeof window.getFullRawItemTitle === "function") {
+          const full = window.getFullRawItemTitle(val);
+          sel.value = full;
+        }
+      }
+      sel.dataset.picked = sel.value || "";
+    });
+  }
+
+  // Wrap editTransaction so background GET_ALL never overwrites the user's active edit session in #step8BillEditModal
+  const _origEditTxS16 = typeof window.editTransaction === "function" ? window.editTransaction : null;
+  if (_origEditTxS16) {
+    window.editTransaction = function(txId) {
+      const modal = document.getElementById("step8BillEditModal");
+      if (modal) {
+        modal.dataset.s16UserDirty = "0";
+        modal.dataset.s16EditingId = String(txId);
+      }
+
+      // Temporarily guard localStorage/state against background GET_ALL clobbering while modal is open
+      const res = _origEditTxS16.apply(this, arguments);
+
+      const tx = (state.transactions || []).find(x => String(x.id) === String(txId));
+      if (tx && tx.type === "PURCHASE") {
+        const lines = Array.isArray(tx.lines) && tx.lines.length
+          ? tx.lines
+          : [{ rawName: tx.itemName || "", itemName: tx.itemName || "", bagSize: tx.bagSize || 50, bags: tx.bags || 0, extraKg: tx.extraKg || 0, rateQtl: tx.rateQtl || 0 }];
+        renderCleanPurEditRows(lines);
+        if (typeof window.recalcStep8Modal === "function") window.recalcStep8Modal();
+      }
+      return res;
+    };
+  }
+
+  // Also ensure that if background GET_ALL finishes while modal is open and user already touched it, it won't wipe their selection
+  const _origPopulateModal = typeof window.populateModalFromTx === "function" ? window.populateModalFromTx : null;
+  if (_origPopulateModal) {
+    window.populateModalFromTx = function(tx) {
+      const modal = document.getElementById("step8BillEditModal");
+      const isOpenAndDirty = modal && !modal.classList.contains("hidden") && modal.dataset.s16UserDirty === "1" && String(modal.dataset.s16EditingId || "") === String(tx?.id || "");
+      if (isOpenAndDirty) {
+        return;
+      }
+      const r = _origPopulateModal.apply(this, arguments);
+      if (tx && tx.type === "PURCHASE") {
+        const lines = Array.isArray(tx.lines) && tx.lines.length
+          ? tx.lines
+          : [{ rawName: tx.itemName || "", itemName: tx.itemName || "", bagSize: tx.bagSize || 50, bags: tx.bags || 0, extraKg: tx.extraKg || 0, rateQtl: tx.rateQtl || 0 }];
+        renderCleanPurEditRows(lines);
+        if (typeof window.recalcStep8Modal === "function") window.recalcStep8Modal();
+      }
+      return r;
+    };
+  }
+
+  // Ensure submitStep8BillEdit reads the exact selected item from each row's <select class="s8-pur-item">
+  const _origSubmitS8S16 = typeof window.submitStep8BillEdit === "function" ? window.submitStep8BillEdit : null;
+  if (_origSubmitS8S16) {
+    window.submitStep8BillEdit = function(e) {
+      const modal = document.getElementById("step8BillEditModal");
+      const txId = document.getElementById("s8TxId")?.value;
+      const tType = document.getElementById("s8TxType")?.value;
+
+      if (tType === "PURCHASE" && txId) {
+        const idx = (state.transactions || []).findIndex(x => String(x.id) === String(txId));
+        if (idx !== -1) {
+          const oldTx = state.transactions[idx];
+          const kPct = num16(document.getElementById("s8KaddaPct")?.value);
+          const labor = num16(document.getElementById("s8LaborDed")?.value);
+          const trans = num16(document.getElementById("s8TransDed")?.value);
+          const trs = Array.from(document.querySelectorAll("#s8PurRowsBody tr"));
+
+          let grossKg = 0, netKg = 0, grossAmount = 0, totalBags = 0, totalExtra = 0;
+          const fullTitles = [];
+          const cleanLines = trs.map((tr, i) => {
+            const selEl = tr.querySelector(".s8-pur-item");
+            const rawName = (selEl ? (selEl.value || selEl.dataset.picked || "") : "").trim();
+            const bagSize = num16(tr.querySelector(".s8-pur-bagsize")?.value) || 50;
+            const bags = num16(tr.querySelector(".s8-pur-bags")?.value);
+            const extraKg = num16(tr.querySelector(".s8-pur-extra")?.value);
+            const rateQtl = num16(tr.querySelector(".s8-pur-rate")?.value);
+            const gKg = Math.max(0, (bags * bagSize) + extraKg);
+            const kKg = Math.round((gKg * kPct) / 100);
+            const nKg = Math.max(0, gKg - kKg);
+            const lAmt = Math.round((nKg / 100) * rateQtl);
+            grossKg += gKg;
+            netKg += nKg;
+            grossAmount += lAmt;
+            totalBags += bags;
+            totalExtra += extraKg;
+            const fullTitle = typeof window.getFullRawItemTitle === "function"
+              ? window.getFullRawItemTitle(rawName)
+              : rawName;
+            if (fullTitle) fullTitles.push(fullTitle);
+            return {
+              lineNo: i + 1,
+              rawName,
+              itemName: fullTitle,
+              bagSize, bags, extraKg, grossKg: gKg, kaddaKg: kKg, netKg: nKg, rateQtl, amount: lAmt
+            };
+          });
+
+          const kaddaKg = Math.round((grossKg * kPct) / 100);
+          const netAmt = Math.max(0, grossAmount - labor - trans);
+          const joinedTitle = fullTitles.length ? Array.from(new Set(fullTitles)).join(", ") : oldTx.itemName;
+          const pid = document.getElementById("s8PartySelect")?.value || oldTx.partyId;
+          const dateVal = document.getElementById("s8Date")?.value || oldTx.date;
+          const lotNo = (document.getElementById("s8LotNo")?.value || "").trim() || "-";
+          const paid = num16(document.getElementById("s8PaidAmt")?.value);
+          const refInput = document.getElementById("s8RefNoInput");
+          const refNo = refInput ? refInput.value.trim() : (oldTx.refNo || "");
+
+          const savedTx = {
+            ...oldTx,
+            partyId: pid,
+            date: dateVal,
+            seasonYear: typeof getSeasonYear === "function" ? getSeasonYear(dateVal) : oldTx.seasonYear,
+            lotNo,
+            refNo,
+            paid,
+            kantaSlip: (document.getElementById("s8KantaSlip")?.value || "").trim() || "-",
+            vehicle: (document.getElementById("s8Vehicle")?.value || "").trim() || "-",
+            itemName: joinedTitle,
+            bagSize: Number(cleanLines[0]?.bagSize) || 50,
+            bags: totalBags,
+            extraKg: totalExtra,
+            grossKg, kaddaPct: kPct, kaddaKg, netKg,
+            rateQtl: Number(cleanLines[0]?.rateQtl) || oldTx.rateQtl || 0,
+            labor, trans, deductions: labor + trans,
+            grossAmount, amount: netAmt,
+            lines: cleanLines,
+            note: `${joinedTitle} • कुल वजन: ${(netKg / 100).toFixed(2)} क्विंटल (${netKg.toLocaleString("en-IN")} Kg शुद्ध)`
+          };
+
+          state.transactions[idx] = savedTx;
+          if (typeof markRecentLocalSave === "function") markRecentLocalSave(savedTx.id);
+          saveState();
+        }
+      }
+
+      if (modal) modal.dataset.s16UserDirty = "0";
+      const res = _origSubmitS8S16.apply(this, arguments);
+
+      if (typeof window.renderPurchaseHistoryTable === "function") window.renderPurchaseHistoryTable();
+      if (typeof window.renderSaleHistoryTable === "function") window.renderSaleHistoryTable();
+      if (typeof window.renderDashboard === "function") window.renderDashboard();
+      return res;
+    };
+  }
+})();
+</script>
