@@ -16749,3 +16749,183 @@ setInterval(renderPlanTrackerCard, 60000);
   }
 })();
 </script>
+
+
+
+<script>
+(function applyStep17DeterministicBillEditItemSaveV51() {
+  function valNum(v) {
+    if (typeof window.cleanNum === "function") return Number(window.cleanNum(v)) || 0;
+    return Number(String(v ?? "").replace(/[^0-9.-]/g, "")) || 0;
+  }
+
+  // Deterministic, non-clobbered submit handler for Edit Bill Modal (#s8EditForm)
+  window.submitStep8BillEdit = function(e) {
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
+    const modal = document.getElementById("step8BillEditModal");
+    if (modal) {
+      modal.dataset.s16UserDirty = "0";
+      modal.dataset.s16EditingId = "";
+    }
+
+    const txId = String(document.getElementById("s8TxId")?.value || "").trim();
+    const tType = String(document.getElementById("s8TxType")?.value || "").trim();
+    const idx = (state.transactions || []).findIndex(x => String(x.id) === txId);
+    if (idx === -1) return;
+
+    const oldTx = state.transactions[idx];
+    const pid = document.getElementById("s8PartySelect")?.value || oldTx.partyId;
+    const dateVal = document.getElementById("s8Date")?.value || oldTx.date;
+    const lotNo = (document.getElementById("s8LotNo")?.value || "").trim() || "-";
+    const paid = valNum(document.getElementById("s8PaidAmt")?.value);
+    const refInput = document.getElementById("s8RefNoInput");
+    const refNo = refInput ? refInput.value.trim() : (oldTx.refNo || "");
+
+    let updatedTx = {
+      ...oldTx,
+      partyId: pid,
+      date: dateVal,
+      seasonYear: typeof getSeasonYear === "function" ? getSeasonYear(dateVal) : oldTx.seasonYear,
+      lotNo,
+      refNo,
+      paid
+    };
+
+    if (tType === "SALE") {
+      const trs = Array.from(document.querySelectorAll("#s8SaleRowsBody tr"));
+      let totalKg = 0, subTotal = 0, totalBags = 0, totalExtra = 0;
+      const fullTitles = [];
+      const cleanLines = trs.map((tr, i) => {
+        const sel = tr.querySelector(".s8-sale-item");
+        const itemId = sel ? (sel.value || sel.dataset.picked || "") : "";
+        const qty = valNum(tr.querySelector(".s8-sale-qty")?.value);
+        const packKg = valNum(tr.querySelector(".s8-sale-pack")?.value);
+        const extraKg = valNum(tr.querySelector(".s8-sale-extra")?.value);
+        const rate = valNum(tr.querySelector(".s8-sale-rate")?.value);
+        const lKg = Math.max(0, (qty * packKg) + extraKg);
+        const lAmt = Math.round(lKg * rate);
+        totalKg += lKg;
+        subTotal += lAmt;
+        totalBags += qty;
+        totalExtra += extraKg;
+        const it = (state.saleItems || []).find(x => String(x.id) === String(itemId));
+        const fullTitle = typeof window.getFullSaleItemTitle === "function"
+          ? window.getFullSaleItemTitle(itemId, it?.name || "", it?.category || "")
+          : (it?.name || oldTx.itemName || "Seed Sale");
+        if (fullTitle) fullTitles.push(fullTitle);
+        return {
+          lineNo: i + 1,
+          itemId,
+          itemName: fullTitle,
+          rawName: it ? it.name : fullTitle,
+          category: it ? (it.category || "-") : "-",
+          packKg, qty, extraKg, rate, totalKg: lKg, amount: lAmt
+        };
+      });
+      const joinedTitle = fullTitles.length ? Array.from(new Set(fullTitles)).join(", ") : oldTx.itemName;
+      updatedTx = {
+        ...updatedTx,
+        itemId: cleanLines[0]?.itemId || oldTx.itemId,
+        itemName: joinedTitle,
+        packKg: Number(cleanLines[0]?.packKg) || 0,
+        qty: totalBags,
+        extraKg: totalExtra,
+        totalKg,
+        rate: Number(cleanLines[0]?.rate) || oldTx.rate || 0,
+        subTotal,
+        amount: subTotal,
+        lines: cleanLines,
+        note: `${joinedTitle} • कुल वजन: ${(totalKg / 100).toFixed(2)} क्विंटल (${totalKg.toLocaleString("en-IN")} Kg)`
+      };
+    } else if (tType === "PURCHASE") {
+      const kPct = valNum(document.getElementById("s8KaddaPct")?.value);
+      const labor = valNum(document.getElementById("s8LaborDed")?.value);
+      const trans = valNum(document.getElementById("s8TransDed")?.value);
+      const trs = Array.from(document.querySelectorAll("#s8PurRowsBody tr"));
+
+      let grossKg = 0, netKg = 0, grossAmount = 0, totalBags = 0, totalExtra = 0;
+      const fullTitles = [];
+      const cleanLines = trs.map((tr, i) => {
+        const sel = tr.querySelector(".s8-pur-item");
+        const prevLineRaw = Array.isArray(oldTx.lines) && oldTx.lines[i] ? (oldTx.lines[i].rawName || oldTx.lines[i].itemName || "") : "";
+        const rawName = (sel ? (sel.value || sel.dataset.picked || "") : "").trim() || prevLineRaw;
+        const bagSize = valNum(tr.querySelector(".s8-pur-bagsize")?.value) || 50;
+        const bags = valNum(tr.querySelector(".s8-pur-bags")?.value);
+        const extraKg = valNum(tr.querySelector(".s8-pur-extra")?.value);
+        const rateQtl = valNum(tr.querySelector(".s8-pur-rate")?.value);
+        const gKg = Math.max(0, (bags * bagSize) + extraKg);
+        const kKg = Math.round((gKg * kPct) / 100);
+        const nKg = Math.max(0, gKg - kKg);
+        const lAmt = Math.round((nKg / 100) * rateQtl);
+        grossKg += gKg;
+        netKg += nKg;
+        grossAmount += lAmt;
+        totalBags += bags;
+        totalExtra += extraKg;
+        const fullTitle = typeof window.getFullRawItemTitle === "function"
+          ? window.getFullRawItemTitle(rawName)
+          : rawName;
+        if (fullTitle) fullTitles.push(fullTitle);
+        return {
+          lineNo: i + 1,
+          rawName,
+          itemName: fullTitle,
+          bagSize, bags, extraKg, grossKg: gKg, kaddaKg: kKg, netKg: nKg, rateQtl, amount: lAmt
+        };
+      });
+
+      const kaddaKg = Math.round((grossKg * kPct) / 100);
+      const netAmt = Math.max(0, grossAmount - labor - trans);
+      const joinedTitle = fullTitles.length ? Array.from(new Set(fullTitles)).join(", ") : oldTx.itemName;
+
+      updatedTx = {
+        ...updatedTx,
+        kantaSlip: (document.getElementById("s8KantaSlip")?.value || "").trim() || "-",
+        vehicle: (document.getElementById("s8Vehicle")?.value || "").trim() || "-",
+        itemName: joinedTitle,
+        bagSize: Number(cleanLines[0]?.bagSize) || 50,
+        bags: totalBags,
+        extraKg: totalExtra,
+        grossKg, kaddaPct: kPct, kaddaKg, netKg,
+        rateQtl: Number(cleanLines[0]?.rateQtl) || oldTx.rateQtl || 0,
+        labor, trans, deductions: labor + trans,
+        grossAmount, amount: netAmt,
+        lines: cleanLines,
+        note: `${joinedTitle} • कुल वजन: ${(netKg / 100).toFixed(2)} क्विंटल (${netKg.toLocaleString("en-IN")} Kg शुद्ध)`
+      };
+    } else {
+      updatedTx = {
+        ...updatedTx,
+        mode: document.getElementById("s8VchMode")?.value || oldTx.mode || "Cash",
+        amount: paid,
+        note: (document.getElementById("s8VchNote")?.value || "").trim() || oldTx.note
+      };
+    }
+
+    state.transactions[idx] = updatedTx;
+    if (typeof markRecentLocalSave === "function") markRecentLocalSave(updatedTx.id);
+    saveState();
+
+    const partyObj = (state.parties || []).find(x => String(x.id) === String(pid));
+    const runBal = typeof getPartyBalance === "function" ? getPartyBalance(pid) : 0;
+    const sheetTabName = tType === "SALE" ? "Sales_Invoices" : (tType === "PURCHASE" ? "Purchase_Bills" : "Payment_Vouchers");
+    if (typeof syncToGoogleSheet === "function") {
+      syncToGoogleSheet({
+        sheetTab: sheetTabName,
+        actionType: "UPSERT",
+        ...updatedTx,
+        partyName: partyObj ? partyObj.name : "",
+        runningBalance: runBal,
+        createdBy: state.role || "owner"
+      });
+    }
+
+    if (typeof window.closeStep8BillEditModal === "function") window.closeStep8BillEditModal();
+    if (typeof renderDashboard === "function") renderDashboard();
+    if (typeof renderPartyList === "function") renderPartyList();
+    if (typeof window.renderSaleHistoryTable === "function") window.renderSaleHistoryTable();
+    if (typeof window.renderPurchaseHistoryTable === "function") window.renderPurchaseHistoryTable();
+    if (typeof window.renderVoucherHistoryTable === "function") window.renderVoucherHistoryTable();
+  };
+})();
+</script>
