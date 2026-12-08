@@ -819,10 +819,10 @@
         </div>
         <div class="flex items-center justify-between text-[10px] text-amber-200/80 num-clean pt-1 border-t border-amber-400/20">
           <span id="planElapsedDisplay">चला: 1 दिन</span>
-          <span id="versionBadgeDisplay">v52 • 52 वर्जन</span>
+          <span id="versionBadgeDisplay">v53 • 53 वर्जन</span>
         </div>
         <div id="lastUpdatedOnDisplay" class="text-[9.5px] text-amber-100/75 num-clean truncate">
-          Last Updated On: 27 Nov 2026 (v52)
+          Last Updated On: 08 Dec 2026 (v53)
         </div>
       </div>
     </div>
@@ -974,57 +974,125 @@
           </button>
         </div>
 
-        <!-- 4 KPI Cards with 4-Sided Borders (No Side Stripe, "हलचल" Removed) -->
+        <!-- 4 KPI Cards with 4-Sided Borders & Matching SVG Icons -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-          <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs">
-            <p class="text-[11px] font-semibold text-slate-500">कुल बिक्री (Total Sales)</p>
-            <p id="kpiSales" class="num-clean text-lg sm:text-xl font-bold text-[#132A46] mt-1">₹0</p>
-            <p id="kpiSalesSub" class="text-[10px] text-[#1EA668] font-medium mt-1 truncate">बीज: ₹0 • मंडी: ₹0</p>
+          <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs flex items-start justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold text-slate-500 truncate">कुल बिक्री (Total Sales)</p>
+              <p id="kpiSales" class="num-clean text-lg sm:text-xl font-bold text-[#132A46] mt-1">₹0</p>
+              <p id="kpiSalesSub" class="text-[10px] text-[#1EA668] font-medium mt-1 truncate">बीज: ₹0 • मंडी: ₹0</p>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-[#1EA668] border border-emerald-200 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            </div>
           </div>
 
-          <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs">
-            <p class="text-[11px] font-semibold text-slate-500">कुल खरीद (Total Purchase)</p>
-            <p id="kpiPurchase" class="num-clean text-lg sm:text-xl font-bold text-[#132A46] mt-1">₹0</p>
-            <p class="text-[10px] text-sky-700 font-medium mt-1 truncate">कद्दा व कटौती के बाद</p>
+          <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs flex items-start justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold text-slate-500 truncate">कुल खरीद (Total Purchase)</p>
+              <p id="kpiPurchase" class="num-clean text-lg sm:text-xl font-bold text-[#132A46] mt-1">₹0</p>
+              <p class="text-[10px] text-sky-700 font-medium mt-1 truncate">कद्दा व कटौती के बाद</p>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            </div>
           </div>
 
-          <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs">
-            <p class="text-[11px] font-semibold text-slate-500">कंपनी खर्चे (Expenses)</p>
-            <p id="kpiExpenses" class="num-clean text-lg sm:text-xl font-bold text-rose-600 mt-1">₹0</p>
-            <p class="text-[10px] text-slate-500 mt-1 truncate">मज़दूरी, बिजली, भाड़ा आदि</p>
+          <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs flex items-start justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold text-slate-500 truncate">कंपनी खर्चे (Expenses)</p>
+              <p id="kpiExpenses" class="num-clean text-lg sm:text-xl font-bold text-rose-600 mt-1">₹0</p>
+              <p class="text-[10px] text-slate-500 mt-1 truncate">मज़दूरी, बिजली, भाड़ा आदि</p>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+            </div>
           </div>
 
-          <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs">
-            <p class="text-[11px] font-semibold text-slate-500">कुल वाउचर (Vouchers)</p>
-            <p id="kpiVouchers" class="num-clean text-lg sm:text-xl font-bold text-amber-700 mt-1">₹0</p>
-            <p id="kpiVouchersSub" class="text-[10px] text-slate-500 mt-1 truncate">जमा व भुगतान वाउचर</p>
+          <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs flex items-start justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold text-slate-500 truncate">कुल वाउचर (Vouchers)</p>
+              <p id="kpiVouchers" class="num-clean text-lg sm:text-xl font-bold text-amber-700 mt-1">₹0</p>
+              <p id="kpiVouchersSub" class="text-[10px] text-slate-500 mt-1 truncate">जमा व भुगतान वाउचर</p>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
           </div>
         </div>
 
-        <!-- Full-Width Net Profit Card with Period Switches & Growth Bar -->
-        <div id="cardNetProfit" class="bg-white p-4 sm:p-5 rounded-2xl border border-emerald-300 shadow-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div>
-              <p class="text-xs sm:text-sm font-bold text-[#132A46]">असली शुद्ध कमाई (Net Profit)</p>
-              <p id="kpiProfitSub" class="text-[11px] text-slate-500 mt-0.5">बिक्री − खरीद − कंपनी खर्च</p>
+        <!-- 3-Column Row: 1. बिक्री उधार, 2. खरीद बकाया भुगतान, 3. असली शुद्ध कमाई (With Icons) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 items-stretch">
+          <!-- 1. बिक्री उधार / लेनदारी -->
+          <div id="cardSalesReceivable" class="bg-white p-4 rounded-2xl border border-amber-300 shadow-xs flex flex-col justify-between space-y-2.5">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-[#132A46] truncate">बिक्री उधार / लेनदारी</p>
+                  <p id="kpiSalesReceivableSub" class="text-[11px] text-slate-500 mt-0.5 truncate">लेना बाकी राशि • <span id="kpiSalesReceivableCount" class="num-clean font-semibold text-slate-600">0 खाते</span></p>
+                </div>
+              </div>
+              <p id="kpiSalesReceivable" class="num-clean text-lg sm:text-xl font-extrabold text-amber-700 shrink-0">₹0</p>
             </div>
-            <div class="flex flex-wrap gap-1.5" id="profitPeriodButtons">
-              <button type="button" onclick="setProfitPeriod('today')" id="pbtn-today" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">आज</button>
-              <button type="button" onclick="setProfitPeriod('week')" id="pbtn-week" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">हफ़्ता</button>
-              <button type="button" onclick="setProfitPeriod('month')" id="pbtn-month" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">महीना</button>
-              <button type="button" onclick="setProfitPeriod('year')" id="pbtn-year" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">साल</button>
-              <button type="button" onclick="setProfitPeriod('all')" id="pbtn-all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#132A46] text-white">पूरी आय</button>
+            <div class="bg-emerald-50/80 border border-emerald-200/90 rounded-xl px-3 py-1.5 flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-emerald-900">बिक्री / जमा से आया:</span>
+              <span id="kpiSalesReceivedHighlight" class="num-clean font-extrabold text-[#1EA668]">₹0</span>
             </div>
           </div>
 
-          <div class="mt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <p id="kpiProfit" class="num-clean text-2xl sm:text-3xl font-bold text-[#1EA668]">₹0</p>
-            <span id="profitGrowthRatioText" class="num-clean text-xs font-semibold text-slate-600">बचत अनुपात: 0%</span>
+          <!-- 2. खरीद बकाया भुगतान -->
+          <div id="cardPurchasePayable" class="bg-white p-4 rounded-2xl border border-rose-300 shadow-xs flex flex-col justify-between space-y-2.5">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-[#132A46] truncate">खरीद बकाया भुगतान</p>
+                  <p id="kpiPurchasePayableSub" class="text-[11px] text-slate-500 mt-0.5 truncate">देना बाकी राशि • <span id="kpiPurchasePayableCount" class="num-clean font-semibold text-slate-600">0 खाते</span></p>
+                </div>
+              </div>
+              <p id="kpiPurchasePayable" class="num-clean text-lg sm:text-xl font-extrabold text-rose-600 shrink-0">₹0</p>
+            </div>
+            <div class="bg-sky-50/80 border border-sky-200/90 rounded-xl px-3 py-1.5 flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-sky-900">अब तक भुगतान दे चुके:</span>
+              <span id="kpiPurchasePaidHighlight" class="num-clean font-extrabold text-sky-800">₹0</span>
+            </div>
           </div>
 
-          <!-- Growth Progress Bar -->
-          <div class="mt-2.5 w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
-            <div id="profitGrowthBar" class="h-full bg-gradient-to-r from-[#1EA668] to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
+          <!-- 3. असली शुद्ध कमाई -->
+          <div id="cardNetProfit" class="bg-white p-4 rounded-2xl border border-emerald-300 shadow-xs flex flex-col justify-between space-y-2">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-[#1EA668] border border-emerald-200 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-[#132A46] truncate">असली शुद्ध कमाई (Net Profit)</p>
+                  <p id="kpiProfitSub" class="text-[10.5px] text-slate-500 mt-0.5 truncate">बिक्री − खरीद − कंपनी खर्च</p>
+                </div>
+              </div>
+              <p id="kpiProfit" class="num-clean text-lg sm:text-xl font-extrabold text-[#1EA668] shrink-0">₹0</p>
+            </div>
+            <div class="flex flex-wrap gap-1" id="profitPeriodButtons">
+              <button type="button" onclick="setProfitPeriod('today')" id="pbtn-today" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">आज</button>
+              <button type="button" onclick="setProfitPeriod('week')" id="pbtn-week" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">हफ़्ता</button>
+              <button type="button" onclick="setProfitPeriod('month')" id="pbtn-month" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">महीना</button>
+              <button type="button" onclick="setProfitPeriod('year')" id="pbtn-year" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">साल</button>
+              <button type="button" onclick="setProfitPeriod('all')" id="pbtn-all" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#132A46] text-white">पूरी आय</button>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-semibold text-slate-600">
+                <span>बचत अनुपात</span>
+                <span id="profitGrowthRatioText" class="num-clean">0%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+                <div id="profitGrowthBar" class="h-full bg-gradient-to-r from-[#1EA668] to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1432,6 +1500,13 @@
             </div>
           </div>
 
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="relative flex-1 max-w-md">
+              <input type="text" id="saleListSearchInput" oninput="renderSaleHistoryTable()" placeholder="🔍 पर्ची नंबर, बिल नंबर या पार्टी नाम से खोजें..." class="w-full border border-slate-300 focus:border-[#1EA668] rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white outline-none">
+            </div>
+            <span class="text-[11px] text-slate-500">किसी भी बिल पर क्लिक करके पर्ची देखें</span>
+          </div>
+
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
             <span id="salePeriodSummaryText" class="num-clean font-semibold text-[#132A46]">कुल बिक्री: ₹0 • कुल वजन: 0 Kg</span>
             <span id="salePeriodCountBadge" class="num-clean text-slate-600 font-medium">0 बिल</span>
@@ -1638,6 +1713,13 @@
               <button type="button" onclick="setPurchasePeriodFilter('all')" id="pfbtn-all" class="px-2.5 py-1 rounded-lg font-semibold bg-[#132A46] text-white">सभी (All)</button>
               <button type="button" onclick="printPurchasePeriodReport()" class="bg-[#132A46] hover:bg-slate-800 text-white font-bold px-3 py-1 rounded-lg">📊 खरीद रिपोर्ट प्रिंट करें</button>
             </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="relative flex-1 max-w-md">
+              <input type="text" id="purListSearchInput" oninput="renderPurchaseHistoryTable()" placeholder="🔍 बिल नंबर, पर्ची नंबर या पार्टी नाम से खोजें..." class="w-full border border-slate-300 focus:border-sky-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white outline-none">
+            </div>
+            <span class="text-[11px] text-slate-500">किसी भी बिल पर क्लिक करके इनवॉइस देखें</span>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
@@ -2259,6 +2341,7 @@
           </div>
 
           <form id="processingForm" onsubmit="saveProcessingBatch(event)" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3.5 pt-2">
+            <input type="hidden" id="editPrcBatchId" value="">
             <div>
               <label class="block text-xs font-semibold mb-1">लॉट नंबर *</label>
               <input type="text" id="prcLot" placeholder="उदा. LOT-26-01" required class="num-clean w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
@@ -4139,23 +4222,160 @@ function renderExpensesTable() {
   `).join('');
 }
 
-// Processing Batch Save + Table Render + Sheet Sync
+// Processing Batch Live Calc, Stock Guard, Save, Edit, Table Render & Lot Reports
+let activeLotReportScope = 'all';
+
+function getAvailableRawStockKg(excludeBatchId = null) {
+  const purchasedKg = (state.transactions || [])
+    .filter(t => t.type === 'PURCHASE')
+    .reduce((s, x) => s + Number(x.netKg ?? x.grossKg ?? 0), 0);
+  const processedRawKg = (state.processingBatches || [])
+    .filter(b => !excludeBatchId || b.id !== excludeBatchId)
+    .reduce((s, b) => s + Number(b.rawKg || 0), 0);
+  return Math.max(0, purchasedKg - processedRawKg);
+}
+
+function syncProcessingRawStockBanner() {
+  const editId = (document.getElementById('editPrcBatchId')?.value || '').trim() || null;
+  const rawStockKg = getAvailableRawStockKg(editId);
+  const banner = document.getElementById('prcStockGuardBanner');
+  if (!banner) return;
+
+  if (rawStockKg > 0) {
+    banner.className = 'bg-emerald-50 border-2 border-emerald-500 text-emerald-900 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-xs';
+    banner.innerHTML = `
+      <div class="flex items-start sm:items-center gap-2.5">
+        <span class="w-7 h-7 rounded-full bg-[#1EA668] text-white font-bold text-xs flex items-center justify-center shrink-0">✓</span>
+        <div>
+          <p class="text-xs sm:text-sm font-bold text-emerald-900">गोदाम में कच्चा स्टॉक उपलब्ध है — आप लॉट प्रोसेसिंग दर्ज या संपादित कर सकते हैं।</p>
+          <p id="prcAvailableRawInfo" class="num-clean text-[11px] font-semibold text-emerald-800 mt-0.5">मौजूदा उपलब्ध कच्चा स्टॉक: ${rawStockKg.toLocaleString('en-IN')} Kg (${(rawStockKg / 100).toFixed(2)} क्विंटल)</p>
+        </div>
+      </div>
+      <button type="button" onclick="switchTab('purchase')" class="px-3 py-1.5 rounded-xl bg-[#1EA668] hover:bg-emerald-700 text-white text-xs font-semibold shrink-0">+ खरीद बिल देखें</button>
+    `;
+  } else {
+    banner.className = 'bg-rose-50 border-2 border-rose-500 text-rose-800 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-xs';
+    banner.innerHTML = `
+      <div class="flex items-start sm:items-center gap-2.5">
+        <span class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0">!</span>
+        <div>
+          <p class="text-xs sm:text-sm font-bold text-rose-800">⚠️ चेतावनी: जब तक गोदाम में कच्चा स्टॉक उपलब्ध नहीं होगा, प्रोसेसिंग एंट्री आगे नहीं बढ़ेगी!</p>
+          <p id="prcAvailableRawInfo" class="num-clean text-[11px] font-semibold text-rose-700 mt-0.5">मौजूदा उपलब्ध कच्चा स्टॉक: 0 Kg (0.00 क्विंटल)</p>
+        </div>
+      </div>
+      <button type="button" onclick="switchTab('purchase')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shrink-0">+ पहले खरीद बिल लाएं</button>
+    `;
+  }
+}
+
+function updateProcessingLiveCalc() {
+  const rawKg = Math.max(0, Number(document.getElementById('prcRawKg')?.value) || 0);
+  const underKg = Math.max(0, Number(document.getElementById('prcUnderKg')?.value) || 0);
+  const rejKg = Math.max(0, Number(document.getElementById('prcRejKg')?.value) || 0);
+  const shrinkKg = Math.max(0, Number(document.getElementById('prcShrinkKg')?.value) || 0);
+
+  const dedKg = underKg + rejKg + shrinkKg;
+  const goodKg = Math.max(0, rawKg - dedKg);
+  const pct = (v) => rawKg > 0 ? ((v / rawKg) * 100).toFixed(1) + '%' : '0.0%';
+
+  const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+  setTxt('prcLiveRawKg', `${rawKg.toLocaleString('en-IN')} Kg`);
+  setTxt('prcLiveUnderKg', `${underKg.toLocaleString('en-IN')} Kg`);
+  setTxt('prcLiveUnderPct', pct(underKg));
+  setTxt('prcLiveRejKg', `${rejKg.toLocaleString('en-IN')} Kg`);
+  setTxt('prcLiveRejPct', pct(rejKg));
+  setTxt('prcLiveShrinkKg', `${shrinkKg.toLocaleString('en-IN')} Kg`);
+  setTxt('prcLiveShrinkPct', pct(shrinkKg));
+  setTxt('prcLiveGoodKg', `${goodKg.toLocaleString('en-IN')} Kg`);
+  setTxt('prcLiveGoodPct', pct(goodKg));
+
+  const editId = (document.getElementById('editPrcBatchId')?.value || '').trim() || null;
+  const availRaw = getAvailableRawStockKg(editId);
+  const errEl = document.getElementById('prcErrorInline');
+  if (errEl) {
+    if (rawKg > 0 && availRaw <= 0) {
+      errEl.textContent = 'गोदाम में कच्चा स्टॉक 0 Kg है — पहले खरीद बिल दर्ज करें।';
+    } else if (rawKg > availRaw) {
+      errEl.textContent = `कच्चा माल (${rawKg.toLocaleString('en-IN')} Kg) उपलब्ध स्टॉक (${availRaw.toLocaleString('en-IN')} Kg) से अधिक नहीं हो सकता।`;
+    } else if (rawKg > 0 && dedKg > rawKg) {
+      errEl.textContent = 'अंडरसाइज + रिजेक्शन + श्रिंकेज का योग कच्चे माल से अधिक है।';
+    } else {
+      errEl.textContent = '';
+    }
+  }
+}
+
+function editProcessingBatch(batchId) {
+  const b = (state.processingBatches || []).find(x => x.id === batchId);
+  if (!b) return;
+  document.getElementById('editPrcBatchId').value = b.id;
+  if (document.getElementById('prcLot')) document.getElementById('prcLot').value = b.lotNo || '';
+  if (document.getElementById('prcDate')) document.getElementById('prcDate').value = b.date || new Date().toISOString().slice(0, 10);
+  if (document.getElementById('prcRawKg')) document.getElementById('prcRawKg').value = Number(b.rawKg || 0);
+  if (document.getElementById('prcUnderKg')) document.getElementById('prcUnderKg').value = Number(b.underKg || 0);
+  if (document.getElementById('prcRejKg')) document.getElementById('prcRejKg').value = Number(b.rejKg || 0);
+  if (document.getElementById('prcShrinkKg')) document.getElementById('prcShrinkKg').value = Number(b.shrinkKg ?? b.lossKg ?? 0);
+  const btn = document.querySelector('#processingForm button[type="submit"]');
+  if (btn) btn.textContent = 'लॉट अपडेट सेव करें';
+  syncProcessingRawStockBanner();
+  updateProcessingLiveCalc();
+  document.getElementById('processingForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 function saveProcessingBatch(e) {
   e.preventDefault();
-  const rawKg = Number(document.getElementById('prcRawKg').value) || 0;
-  const goodKg = Number(document.getElementById('prcGoodKg').value) || 0;
-  const underKg = Number(document.getElementById('prcUnderKg').value) || 0;
-  const lotNo = document.getElementById('prcLot').value.trim() || '-';
+  const editId = (document.getElementById('editPrcBatchId')?.value || '').trim();
+  const availRaw = getAvailableRawStockKg(editId || null);
+  const lotNo = (document.getElementById('prcLot')?.value || '').trim() || '-';
+  const dateVal = document.getElementById('prcDate')?.value || new Date().toISOString().slice(0, 10);
+  const rawKg = Math.max(0, Number(document.getElementById('prcRawKg')?.value) || 0);
+  const underKg = Math.max(0, Number(document.getElementById('prcUnderKg')?.value) || 0);
+  const rejKg = Math.max(0, Number(document.getElementById('prcRejKg')?.value) || 0);
+  const shrinkKg = Math.max(0, Number(document.getElementById('prcShrinkKg')?.value) || 0);
+  const errEl = document.getElementById('prcErrorInline');
 
+  if (availRaw <= 0) {
+    if (errEl) errEl.textContent = 'गोदाम में कच्चा स्टॉक उपलब्ध नहीं है! पहले खरीद बिल दर्ज करें।';
+    return;
+  }
+  if (rawKg <= 0) {
+    if (errEl) errEl.textContent = 'कृपया कच्चा माल डाला (Kg) दर्ज करें।';
+    return;
+  }
+  if (rawKg > availRaw) {
+    if (errEl) errEl.textContent = `उपलब्ध कच्चा स्टॉक केवल ${availRaw.toLocaleString('en-IN')} Kg है।`;
+    return;
+  }
+  const dedKg = underKg + rejKg + shrinkKg;
+  if (dedKg > rawKg) {
+    if (errEl) errEl.textContent = 'अंडरसाइज + रिजेक्शन + श्रिंकेज कच्चे माल से ज़्यादा नहीं हो सकता।';
+    return;
+  }
+
+  const goodKg = Math.max(0, rawKg - dedKg);
+  const lossKg = rejKg + shrinkKg;
+
+  if (!Array.isArray(state.processingBatches)) state.processingBatches = [];
+  const existingIdx = editId ? state.processingBatches.findIndex(x => x.id === editId) : -1;
   const batch = {
-    id: 'PRC-' + (101 + state.processingBatches.length + Math.floor(Math.random() * 90)),
-    date: new Date().toISOString().slice(0, 10),
-    seasonYear: getSeasonYear(),
+    id: existingIdx !== -1 ? state.processingBatches[existingIdx].id : ('PRC-' + (101 + state.processingBatches.length + Math.floor(Math.random() * 90))),
+    date: dateVal,
+    seasonYear: getSeasonYear(dateVal),
     lotNo,
-    rawKg, goodKg, underKg,
-    lossKg: Math.max(0, rawKg - goodKg - underKg)
+    rawKg,
+    goodKg,
+    underKg,
+    rejKg,
+    shrinkKg,
+    lossKg
   };
-  state.processingBatches.unshift(batch);
+
+  if (existingIdx !== -1) {
+    state.processingBatches[existingIdx] = batch;
+  } else {
+    state.processingBatches.unshift(batch);
+  }
+
   saveState();
   syncToGoogleSheet({
     sheetTab: 'Processing_And_Expenses',
@@ -4163,31 +4383,166 @@ function saveProcessingBatch(e) {
     ...batch,
     createdBy: state.role
   });
-  document.getElementById('processingForm').reset();
-  document.getElementById('prcRawKg').value = 0;
-  document.getElementById('prcGoodKg').value = 0;
-  document.getElementById('prcUnderKg').value = 0;
+
+  if (document.getElementById('editPrcBatchId')) document.getElementById('editPrcBatchId').value = '';
+  if (document.getElementById('prcLot')) document.getElementById('prcLot').value = '';
+  if (document.getElementById('prcRawKg')) document.getElementById('prcRawKg').value = 0;
+  if (document.getElementById('prcUnderKg')) document.getElementById('prcUnderKg').value = 0;
+  if (document.getElementById('prcRejKg')) document.getElementById('prcRejKg').value = 0;
+  if (document.getElementById('prcShrinkKg')) document.getElementById('prcShrinkKg').value = 0;
+  const btn = document.querySelector('#processingForm button[type="submit"]');
+  if (btn) btn.textContent = 'लॉट प्रोसेसिंग सेव करें';
+  updateProcessingLiveCalc();
+
   const fb = document.getElementById('prcFeedback');
-  if (fb) { fb.textContent = `✓ बैच (${lotNo}) सेव हो गया`; setTimeout(() => fb.textContent = '', 2500); }
+  if (fb) {
+    fb.textContent = existingIdx !== -1
+      ? `✓ लॉट (${lotNo}) अपडेट व सेव हो गया — पक्का बीज: ${goodKg.toLocaleString('en-IN')} Kg`
+      : `✓ लॉट (${lotNo}) सेव हो गया — पक्का बीज: ${goodKg.toLocaleString('en-IN')} Kg`;
+    setTimeout(() => { fb.textContent = ''; }, 3000);
+  }
+  renderProcessingTable();
+  if (typeof renderDashboard === 'function') renderDashboard();
+}
+
+function getScopedProcessingBatches() {
+  const list = Array.isArray(state.processingBatches) ? state.processingBatches : [];
+  if (activeLotReportScope === 'all') return list;
+  const now = new Date();
+  const todayStr = now.toISOString().slice(0, 10);
+  return list.filter(b => {
+    if (!b || !b.date) return true;
+    if (activeLotReportScope === 'today') return b.date === todayStr;
+    const d = new Date(b.date + 'T00:00:00');
+    if (isNaN(d.getTime())) return true;
+    if (activeLotReportScope === 'week') return ((now - d) / 86400000) <= 7;
+    if (activeLotReportScope === 'month') return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+    return true;
+  });
+}
+
+function setLotReportScope(scope) {
+  activeLotReportScope = scope || 'all';
+  ['today', 'week', 'month', 'all'].forEach(k => {
+    const btn = document.getElementById('lscope-' + k);
+    if (!btn) return;
+    btn.className = (k === activeLotReportScope)
+      ? 'px-2.5 py-1 rounded-lg font-semibold bg-[#132A46] text-white'
+      : 'px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+  });
   renderProcessingTable();
 }
 
 function renderProcessingTable() {
+  syncProcessingRawStockBanner();
   const tb = document.getElementById('processingTableBody');
+  const sumEl = document.getElementById('lotPlainSummaryText');
+  const list = getScopedProcessingBatches();
+
+  const totRaw = list.reduce((s, b) => s + Number(b.rawKg || 0), 0);
+  const totGood = list.reduce((s, b) => s + Number(b.goodKg || 0), 0);
+  if (sumEl) {
+    sumEl.textContent = `कुल लॉट: ${list.length} • कच्चा: ${totRaw.toLocaleString('en-IN')} Kg • पक्का बीज: ${totGood.toLocaleString('en-IN')} Kg`;
+  }
+
   if (!tb) return;
-  if (!state.processingBatches.length) {
-    tb.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400">अभी कोई प्रोसेसिंग बैच दर्ज नहीं है</td></tr>`;
+  if (!list.length) {
+    tb.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">अभी कोई प्रोसेसिंग लॉट दर्ज नहीं है</td></tr>`;
     return;
   }
-  tb.innerHTML = state.processingBatches.map(b => `
-    <tr>
-      <td class="num-clean px-4 py-2.5 font-semibold text-[#132A46]">${b.lotNo} <span class="text-[10px] text-slate-400 font-normal">(${b.id})</span></td>
-      <td class="num-clean px-4 py-2.5 text-right">${b.rawKg.toLocaleString('en-IN')} Kg</td>
-      <td class="num-clean px-4 py-2.5 text-right font-semibold text-[#1EA668]">${b.goodKg.toLocaleString('en-IN')} Kg</td>
-      <td class="num-clean px-4 py-2.5 text-right">${b.underKg.toLocaleString('en-IN')} Kg</td>
-      <td class="num-clean px-4 py-2.5 text-right font-semibold text-amber-700">${b.lossKg.toLocaleString('en-IN')} Kg</td>
-    </tr>
-  `).join('');
+
+  tb.innerHTML = list.map(b => {
+    const r = Number(b.rawKg || 0);
+    const u = Number(b.underKg || 0);
+    const rej = Number(b.rejKg || 0);
+    const sh = Number(b.shrinkKg ?? b.lossKg ?? 0);
+    const g = Number(b.goodKg || 0);
+    const pStr = (x) => r > 0 ? ((x / r) * 100).toFixed(1) + '%' : '0.0%';
+
+    return `
+      <tr>
+        <td class="px-3 py-2.5"><input type="checkbox" class="lot-print-chk rounded" value="${b.id}"></td>
+        <td class="num-clean px-3 py-2.5 font-semibold text-[#132A46]">${b.lotNo} <span class="text-[11px] text-slate-500 font-normal">(${b.date})</span></td>
+        <td class="num-clean px-3 py-2.5 text-right font-semibold">${r.toLocaleString('en-IN')} Kg</td>
+        <td class="num-clean px-3 py-2.5 text-right">${u.toLocaleString('en-IN')} Kg (${pStr(u)})</td>
+        <td class="num-clean px-3 py-2.5 text-right text-rose-600">${rej.toLocaleString('en-IN')} Kg (${pStr(rej)})</td>
+        <td class="num-clean px-3 py-2.5 text-right text-amber-700">${sh.toLocaleString('en-IN')} Kg (${pStr(sh)})</td>
+        <td class="num-clean px-3 py-2.5 text-right font-bold text-[#1EA668]">${g.toLocaleString('en-IN')} Kg (${pStr(g)})</td>
+        <td class="px-3 py-2.5 text-center whitespace-nowrap space-x-2">
+          <button type="button" onclick="editProcessingBatch('${b.id}')" class="text-emerald-700 font-semibold underline">Edit</button>
+          <button type="button" onclick="printSingleLotById('${b.id}')" class="text-sky-700 font-semibold underline">प्रिंट</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function printLotsModal(rows, titleText) {
+  if (!rows || !rows.length) {
+    alert('प्रिंट करने के लिए कोई लॉट नहीं मिला।');
+    return;
+  }
+  const area = document.getElementById('printArea');
+  const modal = document.getElementById('receiptModal');
+  if (!area || !modal) return;
+
+  area.innerHTML = `
+    <div class="bg-white border border-slate-300 rounded-md p-6 text-slate-800 space-y-4">
+      <div class="border-b border-slate-200 pb-3">
+        <p class="text-base font-bold text-slate-900">वैदिक सीड्स — ${titleText}</p>
+        <p class="text-xs text-slate-500">कुल लॉट: ${rows.length}</p>
+      </div>
+      <table class="w-full text-xs border-collapse border border-slate-200">
+        <thead class="bg-slate-100">
+          <tr>
+            <th class="p-2 border border-slate-200 text-left">लॉट / तारीख़</th>
+            <th class="p-2 border border-slate-200 text-right">कच्चा</th>
+            <th class="p-2 border border-slate-200 text-right">अंडरसाइज</th>
+            <th class="p-2 border border-slate-200 text-right">रिजेक्शन</th>
+            <th class="p-2 border border-slate-200 text-right">श्रिंकेज</th>
+            <th class="p-2 border border-slate-200 text-right">पक्का बीज</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(b => `
+            <tr>
+              <td class="p-2 border border-slate-200 font-semibold">${b.lotNo} (${b.date})</td>
+              <td class="num-clean p-2 border border-slate-200 text-right">${Number(b.rawKg || 0).toLocaleString('en-IN')} Kg</td>
+              <td class="num-clean p-2 border border-slate-200 text-right">${Number(b.underKg || 0).toLocaleString('en-IN')} Kg</td>
+              <td class="num-clean p-2 border border-slate-200 text-right">${Number(b.rejKg || 0).toLocaleString('en-IN')} Kg</td>
+              <td class="num-clean p-2 border border-slate-200 text-right">${Number(b.shrinkKg ?? b.lossKg ?? 0).toLocaleString('en-IN')} Kg</td>
+              <td class="num-clean p-2 border border-slate-200 text-right font-bold text-[#1EA668]">${Number(b.goodKg || 0).toLocaleString('en-IN')} Kg</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  modal.classList.remove('hidden');
+}
+
+function printSingleLotById(lotId) {
+  const row = (state.processingBatches || []).find(b => b.id === lotId);
+  if (row) printLotsModal([row], `लॉट रिपोर्ट: ${row.lotNo}`);
+}
+
+function printSelectedLots() {
+  const ids = Array.from(document.querySelectorAll('.lot-print-chk:checked')).map(c => c.value);
+  if (!ids.length) {
+    alert('कृपया कम से कम एक लॉट चुनें।');
+    return;
+  }
+  const rows = (state.processingBatches || []).filter(b => ids.includes(b.id));
+  printLotsModal(rows, 'चुने हुए लॉट्स की रिपोर्ट');
+}
+
+function printWeeklyLots() {
+  const now = new Date();
+  const rows = (state.processingBatches || []).filter(b => {
+    const d = new Date((b.date || '') + 'T00:00:00');
+    return !isNaN(d.getTime()) && ((now - d) / 86400000) <= 7;
+  });
+  printLotsModal(rows, 'इस हफ़्ते की लॉट रिपोर्ट');
 }
 
 function editTransaction(txId) {
@@ -8166,8 +8521,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncPlanVersionDom() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     if (typeof renderPlanTrackerCard === "function") {
       try { renderPlanTrackerCard(); } catch (e) {}
     }
@@ -8453,8 +8808,8 @@ setInterval(renderPlanTrackerCard, 60000);
   window.addEventListener("DOMContentLoaded", () => {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
   });
 })();
 
@@ -8597,8 +8952,8 @@ setInterval(renderPlanTrackerCard, 60000);
   window.addEventListener("DOMContentLoaded", () => {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     if (typeof populatePurchaseCropCascade === "function") {
       populatePurchaseCropCascade();
     }
@@ -8674,8 +9029,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV35Dom() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     updateLoginTopClockLive();
   }
 
@@ -8795,8 +9150,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV36Dom() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
   }
 
   window.addEventListener("DOMContentLoaded", syncV36Dom);
@@ -8925,8 +9280,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV38Dom() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     tickAllClocksNow();
     syncDashboardBadges();
   }
@@ -9056,8 +9411,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV40Dom() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     if (typeof renderMasters === "function") renderMasters();
   }
 
@@ -9158,8 +9513,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV42Dom() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     if (typeof window.calcSaleTotal === "function") window.calcSaleTotal();
   }
 
@@ -9678,8 +10033,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV44Dom() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     window.renderSaleLineRows();
     window.renderPurchaseLineRows();
   }
@@ -10283,8 +10638,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV45Dom() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
   }
 
   window.addEventListener("DOMContentLoaded", syncV45Dom);
@@ -10307,8 +10662,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV46Ui() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
   }
   window.addEventListener("DOMContentLoaded", syncV46Ui);
   syncV46Ui();
@@ -10965,8 +11320,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function initV47Tables() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     window.renderSaleLineRows();
     window.renderPurchaseLineRows();
     window.calcSaleTotal();
@@ -11043,8 +11398,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV48Dom() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     if (typeof window.renderSaleLineRows === "function") window.renderSaleLineRows();
     if (typeof window.renderPurchaseLineRows === "function") window.renderPurchaseLineRows();
   }
@@ -12164,8 +12519,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV49Dom() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     if (typeof window.renderSaleLineRows === "function") window.renderSaleLineRows();
     if (typeof window.renderPurchaseLineRows === "function") window.renderPurchaseLineRows();
     if (typeof window.calcSaleTotal === "function") window.calcSaleTotal();
@@ -12229,8 +12584,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV51Ui() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
   }
   window.addEventListener("DOMContentLoaded", syncV51Ui);
   syncV51Ui();
@@ -12541,8 +12896,8 @@ setInterval(renderPlanTrackerCard, 60000);
   function syncV52() {
     const verEl = document.getElementById("versionBadgeDisplay");
     const updEl = document.getElementById("lastUpdatedOnDisplay");
-    if (verEl) verEl.textContent = "v52 • 52 वर्जन";
-    if (updEl) updEl.textContent = "Last Updated On: 27 Nov 2026 (v52)";
+    if (verEl) verEl.textContent = "v53 • 53 वर्जन";
+    if (updEl) updEl.textContent = "Last Updated On: 08 Dec 2026 (v53)";
     if (typeof window.renderSaleLineRows === "function") window.renderSaleLineRows();
     if (typeof window.calcSaleTotal === "function") window.calcSaleTotal();
   }
@@ -17582,5 +17937,521 @@ setInterval(renderPlanTrackerCard, 60000);
       return res;
     };
   }
+})();
+
+(function applyFinalUserRequestedChanges() {
+  const saleLineSearchMap = {};
+  const purLineSearchMap = {};
+
+  function computeReceivablesAndPayables() {
+    let recTotal = 0;
+    let recCount = 0;
+    let payTotal = 0;
+    let payCount = 0;
+
+    (state.parties || []).forEach(p => {
+      const bal = typeof getPartyBalance === 'function' ? getPartyBalance(p.id) : 0;
+      if (bal > 0) {
+        recTotal += bal;
+        recCount += 1;
+      } else if (bal < 0) {
+        payTotal += Math.abs(bal);
+        payCount += 1;
+      }
+    });
+
+    const recEl = document.getElementById('kpiSalesReceivable');
+    const recCntEl = document.getElementById('kpiSalesReceivableCount');
+    const payEl = document.getElementById('kpiPurchasePayable');
+    const payCntEl = document.getElementById('kpiPurchasePayableCount');
+
+    const txs = Array.isArray(state.transactions) ? state.transactions : [];
+    const salesReceived = txs
+      .filter(t => t.type === 'SALE')
+      .reduce((s, x) => s + Number(x.paid || 0), 0) +
+      txs
+      .filter(t => t.type === 'RECEIPT')
+      .reduce((s, x) => s + Number(x.amount || 0), 0);
+
+    const purchasePaid = txs
+      .filter(t => t.type === 'PURCHASE')
+      .reduce((s, x) => s + Number(x.paid || 0), 0) +
+      txs
+      .filter(t => t.type === 'PAYMENT')
+      .reduce((s, x) => s + Number(x.amount || 0), 0);
+
+    const recHiEl = document.getElementById('kpiSalesReceivedHighlight');
+    const payHiEl = document.getElementById('kpiPurchasePaidHighlight');
+    if (recHiEl) recHiEl.textContent = '₹' + Math.round(salesReceived).toLocaleString('en-IN');
+    if (payHiEl) payHiEl.textContent = '₹' + Math.round(purchasePaid).toLocaleString('en-IN');
+
+    if (recEl) recEl.textContent = '₹' + Math.round(recTotal).toLocaleString('en-IN');
+    if (recCntEl) recCntEl.textContent = `${recCount} खाते`;
+    if (payEl) payEl.textContent = '₹' + Math.round(payTotal).toLocaleString('en-IN');
+    if (payCntEl) payCntEl.textContent = `${payCount} खाते`;
+  }
+
+  const _origDash = typeof window.renderDashboard === 'function' ? window.renderDashboard : null;
+  if (_origDash) {
+    window.renderDashboard = function() {
+      const res = _origDash.apply(this, arguments);
+      computeReceivablesAndPayables();
+      return res;
+    };
+  }
+
+  function filterSaleItemOptions(query, selectedId) {
+    const q = String(query || '').trim().toLowerCase();
+    const items = (state.saleItems || []).filter(i => {
+      if (!q) return true;
+      const hay = `${i.name || ''} ${i.category || ''} ${i.packKg || ''} ${i.rate || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+    return `<option value="">-- आइटम चुनें (${items.length}) --</option>` + items.map(i =>
+      `<option value="${i.id}" ${String(i.id) === String(selectedId) ? 'selected' : ''}>${i.name} [${i.category}] — ${i.packKg}kg</option>`
+    ).join('');
+  }
+
+  function filterRawItemOptions(query, selectedName) {
+    const q = String(query || '').trim().toLowerCase();
+    const items = (state.rawItems || []).filter(i => {
+      if (!q) return true;
+      const hay = `${i.name || ''} ${i.variety || ''} ${i.className || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+    return `<option value="">-- फसल चुनें (${items.length}) --</option>` + items.map(i => {
+      const label = `${i.name} (${i.variety || '-'})`;
+      const isSel = selectedName && (String(i.name) === String(selectedName) || label === String(selectedName));
+      return `<option value="${i.name}" ${isSel ? 'selected' : ''}>${label}</option>`;
+    }).join('');
+  }
+
+  window.onSaleLineSearchInput = function(idx, val) {
+    saleLineSearchMap[idx] = val || '';
+    const sel = document.getElementById(`saleLineSelect_${idx}`);
+    if (sel) {
+      const curVal = sel.value;
+      sel.innerHTML = filterSaleItemOptions(val, curVal);
+    }
+  };
+
+  window.onPurLineSearchInput = function(idx, val) {
+    purLineSearchMap[idx] = val || '';
+    const sel = document.getElementById(`purLineSelect_${idx}`);
+    if (sel) {
+      const curVal = sel.value;
+      sel.innerHTML = filterRawItemOptions(val, curVal);
+    }
+  };
+
+  const _origRenderSaleRows = typeof window.renderSaleLineRows === 'function' ? window.renderSaleLineRows : null;
+  if (_origRenderSaleRows) {
+    window.renderSaleLineRows = function() {
+      const res = _origRenderSaleRows.apply(this, arguments);
+      const box = document.getElementById('saleMultiLinesContainer');
+      if (!box) return res;
+      const selects = box.querySelectorAll('select');
+      selects.forEach((sel, idx) => {
+        if (sel.dataset.searchInjected === '1') return;
+        sel.dataset.searchInjected = '1';
+        sel.id = `saleLineSelect_${idx}`;
+        const qVal = saleLineSearchMap[idx] || '';
+        const curVal = sel.value;
+        sel.innerHTML = filterSaleItemOptions(qVal, curVal);
+        const wrap = document.createElement('div');
+        wrap.className = 'mb-1.5';
+        wrap.innerHTML = `<input type="text" value="${qVal.replace(/"/g, '&quot;')}" oninput="onSaleLineSearchInput(${idx}, this.value)" placeholder="🔍 आइटम या कैटेगरी (जैसे CS) टाइप करें..." class="w-full border border-emerald-300 rounded-lg px-2.5 py-1.5 text-xs bg-emerald-50/40 outline-none">`;
+        sel.parentNode.insertBefore(wrap, sel);
+      });
+      return res;
+    };
+  }
+
+  const _origRenderPurRows = typeof window.renderPurchaseLineRows === 'function' ? window.renderPurchaseLineRows : null;
+  if (_origRenderPurRows) {
+    window.renderPurchaseLineRows = function() {
+      const res = _origRenderPurRows.apply(this, arguments);
+      const box = document.getElementById('purMultiLinesContainer');
+      if (!box) return res;
+      const selects = box.querySelectorAll('select');
+      let rawIdx = 0;
+      selects.forEach(sel => {
+        if (sel.dataset.purSearchInjected === '1') return;
+        // Identify item select vs bagSize select by checking options
+        const has50 = Array.from(sel.options).some(o => o.value === '50');
+        if (has50) return;
+        const idx = rawIdx++;
+        sel.dataset.purSearchInjected = '1';
+        sel.id = `purLineSelect_${idx}`;
+        const qVal = purLineSearchMap[idx] || '';
+        const curVal = sel.value;
+        sel.innerHTML = filterRawItemOptions(qVal, curVal);
+        const wrap = document.createElement('div');
+        wrap.className = 'mb-1.5';
+        wrap.innerHTML = `<input type="text" value="${qVal.replace(/"/g, '&quot;')}" oninput="onPurLineSearchInput(${idx}, this.value)" placeholder="🔍 फसल या कैटेगरी (जैसे CS) टाइप करें..." class="w-full border border-sky-300 rounded-lg px-2.5 py-1.5 text-xs bg-sky-50/40 outline-none">`;
+        sel.parentNode.insertBefore(wrap, sel);
+      });
+      return res;
+    };
+  }
+
+  const _origRenderSaleHist = typeof window.renderSaleHistoryTable === 'function' ? window.renderSaleHistoryTable : null;
+  if (_origRenderSaleHist) {
+    window.renderSaleHistoryTable = function() {
+      const res = _origRenderSaleHist.apply(this, arguments);
+      const q = (document.getElementById('saleListSearchInput')?.value || '').trim().toLowerCase();
+      const tb = document.getElementById('saleHistoryTableBody');
+      if (!tb) return res;
+      if (q) {
+        const allSales = (state.transactions || []).filter(t => t.type === 'SALE');
+        const periodFiltered = typeof filterEntriesByPeriod === 'function'
+          ? filterEntriesByPeriod(allSales, activeSalePeriodFilter)
+          : allSales;
+        const matched = periodFiltered.filter(t => {
+          const p = (state.parties || []).find(x => x.id === t.partyId);
+          const pName = p ? (p.name || '') : '';
+          const slip = `${t.vehicleOrSlip || ''} ${t.kantaSlip || ''} ${t.customNo || ''} ${t.slipNo || ''} ${t.parchiNo || ''}`;
+          const hay = `${t.id || ''} ${t.billNo || ''} ${t.invoiceNo || ''} ${slip} ${pName} ${t.itemName || ''} ${t.note || ''} ${t.lotNo || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+        if (!matched.length) {
+          tb.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">"${q}" से कोई बिक्री बिल नहीं मिला</td></tr>`;
+        } else {
+          tb.innerHTML = matched.map(t => {
+            const p = (state.parties || []).find(x => x.id === t.partyId);
+            const chLabel = t.saleChannel === 'Mandi Supply' ? 'मंडी सप्लाई' : 'बीज बिक्री';
+            return `
+              <tr onclick="openReceipt('${t.id}')" class="hover:bg-emerald-50/60 cursor-pointer">
+                <td class="num-clean px-3.5 py-2.5 whitespace-nowrap">${t.date}</td>
+                <td class="num-clean px-3.5 py-2.5 font-semibold text-[#132A46] whitespace-nowrap">${t.id}</td>
+                <td class="px-3.5 py-2.5">${p ? p.name : '-'}</td>
+                <td class="px-3.5 py-2.5"><span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-[#1EA668] border border-emerald-200 mr-1">${chLabel}</span> ${t.itemName || ''} — ${t.note || ''}</td>
+                <td class="num-clean px-3.5 py-2.5 text-right font-bold text-[#1EA668] whitespace-nowrap">₹${Number(t.amount || 0).toLocaleString('en-IN')}</td>
+                <td onclick="event.stopPropagation()" class="px-3.5 py-2.5 text-center whitespace-nowrap space-x-1.5">
+                  <button onclick="openReceipt('${t.id}')" class="text-[#1EA668] font-semibold underline">बिल</button>
+                  <button onclick="editTransaction('${t.id}')" class="text-sky-700 font-semibold underline">Edit</button>
+                  <button onclick="deleteTransaction('${t.id}')" class="text-rose-600 font-semibold underline">Del</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+      tb.querySelectorAll('tr[data-tx-id], tr').forEach(tr => {
+        const btn = tr.querySelector('button[onclick^="openReceipt("]');
+        if (btn && !tr.onclick) {
+          const m = btn.getAttribute('onclick').match(/openReceipt\('([^']+)'\)/);
+          if (m) {
+            tr.classList.add('cursor-pointer');
+            tr.onclick = () => openReceipt(m[1]);
+          }
+        }
+      });
+      return res;
+    };
+  }
+
+  const _origRenderPurHist = typeof window.renderPurchaseHistoryTable === 'function' ? window.renderPurchaseHistoryTable : null;
+  if (_origRenderPurHist) {
+    window.renderPurchaseHistoryTable = function() {
+      const res = _origRenderPurHist.apply(this, arguments);
+      const q = (document.getElementById('purListSearchInput')?.value || '').trim().toLowerCase();
+      const tb = document.getElementById('purchaseHistoryTableBody');
+      if (!tb) return res;
+      if (q) {
+        const allPur = (state.transactions || []).filter(t => t.type === 'PURCHASE');
+        const periodFiltered = typeof filterEntriesByPeriod === 'function'
+          ? filterEntriesByPeriod(allPur, activePurchasePeriodFilter)
+          : allPur;
+        const matched = periodFiltered.filter(t => {
+          const p = (state.parties || []).find(x => x.id === t.partyId);
+          const pName = p ? (p.name || '') : '';
+          const slip = `${t.kantaSlip || ''} ${t.vehicleOrSlip || ''} ${t.customNo || ''} ${t.slipNo || ''} ${t.parchiNo || ''}`;
+          const hay = `${t.id || ''} ${t.billNo || ''} ${t.invoiceNo || ''} ${slip} ${pName} ${t.itemName || ''} ${t.note || ''} ${t.lotNo || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+        if (!matched.length) {
+          tb.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">"${q}" से कोई खरीद बिल नहीं मिला</td></tr>`;
+        } else {
+          tb.innerHTML = matched.map(t => {
+            const p = (state.parties || []).find(x => x.id === t.partyId);
+            return `
+              <tr onclick="openReceipt('${t.id}')" class="hover:bg-sky-50/60 cursor-pointer">
+                <td class="num-clean px-3.5 py-2.5 whitespace-nowrap">${t.date}</td>
+                <td class="num-clean px-3.5 py-2.5 font-semibold text-[#132A46] whitespace-nowrap">${t.id}</td>
+                <td class="px-3.5 py-2.5">${p ? p.name : '-'}</td>
+                <td class="px-3.5 py-2.5">${t.itemName || ''} — ${t.note || ''}</td>
+                <td class="num-clean px-3.5 py-2.5 text-right font-bold text-sky-800 whitespace-nowrap">₹${Number(t.amount || 0).toLocaleString('en-IN')}</td>
+                <td onclick="event.stopPropagation()" class="px-3.5 py-2.5 text-center whitespace-nowrap space-x-1.5">
+                  <button onclick="openReceipt('${t.id}')" class="text-[#1EA668] font-semibold underline">बिल</button>
+                  <button onclick="editTransaction('${t.id}')" class="text-sky-700 font-semibold underline">Edit</button>
+                  <button onclick="deleteTransaction('${t.id}')" class="text-rose-600 font-semibold underline">Del</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+      tb.querySelectorAll('tr').forEach(tr => {
+        const btn = tr.querySelector('button[onclick^="openReceipt("]');
+        if (btn && !tr.onclick) {
+          const m = btn.getAttribute('onclick').match(/openReceipt\('([^']+)'\)/);
+          if (m) {
+            tr.classList.add('cursor-pointer');
+            tr.onclick = () => openReceipt(m[1]);
+          }
+        }
+      });
+      return res;
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      computeReceivablesAndPayables();
+      if (typeof window.renderSaleLineRows === 'function') window.renderSaleLineRows();
+      if (typeof window.renderPurchaseLineRows === 'function') window.renderPurchaseLineRows();
+      if (typeof window.renderSaleHistoryTable === 'function') window.renderSaleHistoryTable();
+      if (typeof window.renderPurchaseHistoryTable === 'function') window.renderPurchaseHistoryTable();
+    }, 150);
+  });
+})();
+
+</script>
+
+<script>
+(function initV53ItemSearchAndVersion() {
+  // Ensure version & date display v53 • 08 Dec 2026 everywhere
+  function applyVersionV53() {
+    const verEl = document.getElementById('versionBadgeDisplay');
+    const updEl = document.getElementById('lastUpdatedOnDisplay');
+    if (verEl) verEl.textContent = 'v53 • 53 वर्जन';
+    if (updEl) updEl.textContent = 'Last Updated On: 08 Dec 2026 (v53)';
+  }
+  applyVersionV53();
+  window.addEventListener('DOMContentLoaded', applyVersionV53);
+  setInterval(applyVersionV53, 4000);
+
+  // Close item dropdowns on outside click
+  document.addEventListener('click', function(e) {
+    document.querySelectorAll('.v53-item-dd').forEach(dd => {
+      const wrap = dd.closest('.v53-item-wrap');
+      if (wrap && !wrap.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+  });
+
+  function renderSaleItemSuggestions(idx, query) {
+    const dd = document.getElementById(`v53SaleItemDD_${idx}`);
+    if (!dd) return;
+    const q = String(query || '').trim().toLowerCase();
+    const all = Array.isArray(state.saleItems) ? state.saleItems : [];
+    const list = q
+      ? all.filter(i => `${i.name || ''} ${i.category || ''} ${i.variety || ''} ${i.className || ''} ${i.packKg || ''} ${i.rate || ''}`.toLowerCase().includes(q))
+      : all;
+
+    if (!list.length) {
+      dd.innerHTML = `<div class="px-3 py-2 text-xs text-slate-400 text-center">${all.length ? 'कोई मिलता-जुलता बिक्री आइटम नहीं मिला' : 'पहले Item Master में बिक्री आइटम जोड़ें'}</div>`;
+    } else {
+      dd.innerHTML = list.map(i => `
+        <div onmousedown="pickSaleLineItemV53(${idx}, '${i.id}')" class="px-3 py-2 hover:bg-emerald-50/90 cursor-pointer flex items-center justify-between gap-2 transition">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-[#132A46] truncate">${i.name || ''} <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-[#1EA668] border border-emerald-200">${i.category || '-'}</span></p>
+            <p class="text-[10.5px] text-slate-500 truncate">${i.packKg || 0} Kg • रेट: ₹${i.rate || 0}</p>
+          </div>
+          <span class="text-[10px] font-semibold text-[#1EA668] shrink-0">चुनें</span>
+        </div>
+      `).join('');
+    }
+    dd.classList.remove('hidden');
+  }
+
+  window.openSaleLineItemDD = function(idx) {
+    const inp = document.getElementById(`v53SaleItemInput_${idx}`);
+    renderSaleItemSuggestions(idx, inp ? inp.value : '');
+  };
+
+  window.filterSaleLineItemDD = function(idx, val) {
+    renderSaleItemSuggestions(idx, val);
+  };
+
+  window.pickSaleLineItemV53 = function(idx, itemId) {
+    const found = (state.saleItems || []).find(x => String(x.id) === String(itemId));
+    const sel = document.getElementById(`saleLineSelect_${idx}`);
+    const inp = document.getElementById(`v53SaleItemInput_${idx}`);
+    const dd = document.getElementById(`v53SaleItemDD_${idx}`);
+    if (sel) sel.value = itemId;
+    if (inp && found) inp.value = `${found.name} [${found.category || '-'}] — ${found.packKg || 0}kg`;
+    if (dd) dd.classList.add('hidden');
+    if (typeof window.onSaleLineItemSelect === 'function') {
+      window.onSaleLineItemSelect(idx, itemId);
+    }
+  };
+
+  function renderPurItemSuggestions(idx, query) {
+    const dd = document.getElementById(`v53PurItemDD_${idx}`);
+    if (!dd) return;
+    const q = String(query || '').trim().toLowerCase();
+    const all = Array.isArray(state.rawItems) ? state.rawItems : [];
+    const list = q
+      ? all.filter(i => `${i.name || ''} ${i.variety || ''} ${i.className || ''}`.toLowerCase().includes(q))
+      : all;
+
+    if (!list.length) {
+      dd.innerHTML = `<div class="px-3 py-2 text-xs text-slate-400 text-center">${all.length ? 'कोई मिलती-जुलती खरीद फसल नहीं मिली' : 'पहले Item Master में खरीद फसल जोड़ें'}</div>`;
+    } else {
+      dd.innerHTML = list.map(i => {
+        const label = `${i.name} (${i.variety || '-'})`;
+        return `
+          <div onmousedown="pickPurLineItemV53(${idx}, '${String(i.name || '').replace(/'/g, "\'")}', '${label.replace(/'/g, "\'")}')" class="px-3 py-2 hover:bg-amber-50/90 cursor-pointer flex items-center justify-between gap-2 transition">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-[#132A46] truncate">${i.name || ''}</p>
+              <p class="text-[10.5px] text-slate-500 truncate">वैरायटी: ${i.variety || '-'}${i.className ? ' • ' + i.className : ''}</p>
+            </div>
+            <span class="text-[10px] font-semibold text-amber-800 shrink-0">चुनें</span>
+          </div>
+        `;
+      }).join('');
+    }
+    dd.classList.remove('hidden');
+  }
+
+  window.openPurLineItemDD = function(idx) {
+    const inp = document.getElementById(`v53PurItemInput_${idx}`);
+    renderPurItemSuggestions(idx, inp ? inp.value : '');
+  };
+
+  window.filterPurLineItemDD = function(idx, val) {
+    renderPurItemSuggestions(idx, val);
+  };
+
+  window.pickPurLineItemV53 = function(idx, itemName, label) {
+    const sel = document.getElementById(`purLineSelect_${idx}`);
+    const inp = document.getElementById(`v53PurItemInput_${idx}`);
+    const dd = document.getElementById(`v53PurItemDD_${idx}`);
+    if (sel) sel.value = itemName;
+    if (inp) inp.value = label || itemName;
+    if (dd) dd.classList.add('hidden');
+    if (typeof window.onPurLineField === 'function') {
+      window.onPurLineField(idx, 'itemName', itemName);
+    }
+  };
+
+  function enhanceLineDropdownsV53() {
+    // 1. Sale Bill lines -> soft pastel emerald/slate autocomplete input + dropdown (hides raw <select>)
+    const saleBox = document.getElementById('saleMultiLinesContainer');
+    if (saleBox) {
+      const tableWrap = saleBox.querySelector('.overflow-x-auto');
+      if (tableWrap) tableWrap.style.overflow = 'visible';
+      saleBox.querySelectorAll('tbody tr').forEach((tr, idx) => {
+        const sel = tr.querySelector('select');
+        if (!sel) return;
+        sel.id = `saleLineSelect_${idx}`;
+        const cell = sel.parentElement;
+        // Remove any old search input wrapper if present
+        Array.from(cell.children).forEach(ch => {
+          if (ch !== sel && !ch.classList.contains('v53-item-wrap')) ch.remove();
+        });
+        sel.classList.add('hidden');
+        if (!cell.querySelector('.v53-item-wrap')) {
+          const curItem = (state.saleItems || []).find(x => String(x.id) === String(sel.value));
+          const initialTxt = curItem ? `${curItem.name} [${curItem.category || '-'}] — ${curItem.packKg || 0}kg` : '';
+          const wrap = document.createElement('div');
+          wrap.className = 'v53-item-wrap relative';
+          wrap.innerHTML = `
+            <div class="relative">
+              <input type="text" id="v53SaleItemInput_${idx}" value="${initialTxt.replace(/"/g, '&quot;')}"
+                autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                onfocus="openSaleLineItemDD(${idx})"
+                oninput="filterSaleLineItemDD(${idx}, this.value)"
+                placeholder="🔍 बिक्री आइटम या नाम लिखें..."
+                class="w-full border border-emerald-200 focus:border-[#1EA668] rounded-lg px-2.5 py-1.5 pr-6 text-xs bg-emerald-50/40 text-[#132A46] font-semibold outline-none transition">
+              <span class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none">▾</span>
+            </div>
+            <div id="v53SaleItemDD_${idx}" class="v53-item-dd hidden absolute left-0 right-0 mt-1 bg-white border border-emerald-200 rounded-xl shadow-lg max-h-52 overflow-y-auto z-40 divide-y divide-slate-100"></div>
+          `;
+          cell.appendChild(wrap);
+        }
+      });
+    }
+
+    // 2. Purchase Bill lines -> soft pastel amber/sky autocomplete input + dropdown (hides raw <select>)
+    const purBox = document.getElementById('purMultiLinesContainer');
+    if (purBox) {
+      const tableWrap = purBox.querySelector('.overflow-x-auto');
+      if (tableWrap) tableWrap.style.overflow = 'visible';
+      purBox.querySelectorAll('tbody tr').forEach((tr, idx) => {
+        const selects = tr.querySelectorAll('select');
+        const sel = selects[0];
+        if (!sel) return;
+        sel.id = `purLineSelect_${idx}`;
+        const cell = sel.parentElement;
+        Array.from(cell.children).forEach(ch => {
+          if (ch !== sel && !ch.classList.contains('v53-item-wrap')) ch.remove();
+        });
+        sel.classList.add('hidden');
+        if (!cell.querySelector('.v53-item-wrap')) {
+          const curRaw = (state.rawItems || []).find(x => String(x.name) === String(sel.value));
+          const initialTxt = curRaw ? `${curRaw.name} (${curRaw.variety || '-'})` : (sel.value || '');
+          const wrap = document.createElement('div');
+          wrap.className = 'v53-item-wrap relative';
+          wrap.innerHTML = `
+            <div class="relative">
+              <input type="text" id="v53PurItemInput_${idx}" value="${initialTxt.replace(/"/g, '&quot;')}"
+                autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                onfocus="openPurLineItemDD(${idx})"
+                oninput="filterPurLineItemDD(${idx}, this.value)"
+                placeholder="🔍 खरीद फसल या नाम लिखें..."
+                class="w-full border border-sky-200 focus:border-sky-500 rounded-lg px-2.5 py-1.5 pr-6 text-xs bg-sky-50/40 text-[#132A46] font-semibold outline-none transition">
+              <span class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none">▾</span>
+            </div>
+            <div id="v53PurItemDD_${idx}" class="v53-item-dd hidden absolute left-0 right-0 mt-1 bg-white border border-sky-200 rounded-xl shadow-lg max-h-52 overflow-y-auto z-40 divide-y divide-slate-100"></div>
+          `;
+          cell.appendChild(wrap);
+        }
+      });
+    }
+  }
+
+  const _prevRenderSaleV53 = window.renderSaleLineRows;
+  if (typeof _prevRenderSaleV53 === 'function') {
+    window.renderSaleLineRows = function() {
+      const r = _prevRenderSaleV53.apply(this, arguments);
+      enhanceLineDropdownsV53();
+      return r;
+    };
+  }
+
+  const _prevAddSaleV53 = window.addSaleLineRow;
+  if (typeof _prevAddSaleV53 === 'function') {
+    window.addSaleLineRow = function() {
+      const r = _prevAddSaleV53.apply(this, arguments);
+      enhanceLineDropdownsV53();
+      return r;
+    };
+  }
+
+  const _prevRenderPurV53 = window.renderPurchaseLineRows;
+  if (typeof _prevRenderPurV53 === 'function') {
+    window.renderPurchaseLineRows = function() {
+      const r = _prevRenderPurV53.apply(this, arguments);
+      enhanceLineDropdownsV53();
+      return r;
+    };
+  }
+
+  const _prevAddPurV53 = window.addPurchaseLineRow;
+  if (typeof _prevAddPurV53 === 'function') {
+    window.addPurchaseLineRow = function() {
+      const r = _prevAddPurV53.apply(this, arguments);
+      enhanceLineDropdownsV53();
+      return r;
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(enhanceLineDropdownsV53, 220);
+  });
 })();
 </script>
